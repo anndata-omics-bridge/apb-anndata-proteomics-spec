@@ -21,6 +21,10 @@ The check reads APB2's packaged rules, no vendor files. Each row is a rule level
 - [failing on recommended](docs/coverage_recommended.md): a missing required or recommended field fails
 - [failing on optional](docs/coverage_optional.md): any missing field fails
 
+How many tools supply each term of the spec, per level, in at least one version; hatched bars are columns APB2 computes, such as the ProForma `peptidoform_ion`, not columns the tool writes. The counts are in [terms_by_tools.tsv](docs/terms_by_tools.tsv), the long table behind them in [coverage.tsv](docs/coverage.tsv) (`apb-catalog check anndata_spec_alpha --format tsv`).
+
+![Spec terms supplied per level by APB2's packaged rules](docs/terms_by_tools.png)
+
 The first rows in the terminal, failing on required:
 
 ```text

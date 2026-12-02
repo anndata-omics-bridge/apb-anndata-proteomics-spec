@@ -47,6 +47,8 @@ dev = [
     "ruff==0.16.10",
     "twine>=6,<7",
 ]
+# The coverage chart, written by `make coverage`; not needed by the package.
+plots = ["matplotlib>=3.9,<4"]
 
 [tool.ruff]
 line-length = 100
@@ -112,6 +114,8 @@ skip_covered = true
 
 [tool.deptry]
 known_first_party = ["apb_anndata_proteomics_spec"]
+# scripts/ holds the coverage chart, which uses the plots group.
+extend_exclude = ["scripts"]
 
 [tool.uv.sources]
 apb2 = { path = "../apb2", editable = true }

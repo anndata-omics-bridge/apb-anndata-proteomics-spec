@@ -32,7 +32,7 @@ Problems met while implementing `anndata-proteomics-spec` against the 0.5.0 draf
 
 - `peptidoform` MUST be ProForma 2.1 with positions; MaxQuant's modification-specific peptides give modifications without positions (`2 Oxidation (M)`)
 - ProForma's unknown-position form (`[UNIMOD:35]?PEPTMIDEMK`) expresses exactly that; the draft does not say whether "Level 1-ProForma 2.1" admits it
-- Result: APB does not write a MaxQuant peptidoform modality
+- What we do (*): the catalog maps `peptidoform` to APB2's `ProForma_peptidoform_unlocalized` for MaxQuant, so its peptidoform modality is indexed by unknown-position strings
 - Ask: say whether unknown-position modifications are allowed in `peptidoform`
 
 ## One `obs` index across modalities

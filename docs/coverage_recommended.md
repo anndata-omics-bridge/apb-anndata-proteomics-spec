@@ -18,7 +18,7 @@ Written by `apb-catalog check anndata_spec_alpha --fail-on recommended --format 
 | FAIL | FragPipe | 22–23 | peptidoform_ion |  | `is_unique`, `protein_ids`, `q_value` |  |
 | FAIL | i2MassChroQ | 1.x | peptidoform_ion |  | `is_unique`, `protein_ids`, `q_value` |  |
 | FAIL | MaxQuant | 1.5, 1.6, 2.x | peptidoform_ion |  | `is_unique`, `q_value` |  |
-| FAIL | MaxQuant | 1.5, 1.6, 2.x | peptidoform | `peptidoform` | `q_value` | `n_psms` |
+| FAIL | MaxQuant | 1.5, 1.6, 2.x | peptidoform |  | `q_value` | `n_psms` |
 | FAIL | MaxQuant | 1.5, 1.6, 2.x | peptide |  | `q_value` | `n_psms` |
 | FAIL | MaxQuant | 1.5, 1.6, 2.x | protein |  | `organism` |  |
 | FAIL | MetaMorpheus | 1.x | peptidoform_ion |  | `is_unique`, `protein_ids`, `q_value` |  |

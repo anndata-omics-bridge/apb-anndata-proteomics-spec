@@ -193,12 +193,22 @@ def test_packaged_verdicts() -> None:
     assert verdicts["peptidoform_ion"] == ["warn"]
 
 
-def test_the_check_fails_when_a_level_misses_a_required_field() -> None:
-    """MaxQuant's peptidoform level has no ProForma peptidoform, so the check exits 1."""
+def test_maxquant_peptidoform_is_its_unlocalized_proforma() -> None:
+    """MaxQuant names modifications without positions; its peptidoform is ProForma's
+    unknown-position form, so no level misses a required field and only --fail-on recommended
+    fails it."""
     checked = run("apb-catalog", "check", "anndata_spec_alpha", "--format", "md")
-    assert checked.returncode == 1, checked.stderr
-    assert "| FAIL | MaxQuant | 1.5, 1.6, 2.x | peptidoform | `peptidoform` |" in checked.stdout
+    assert checked.returncode == 0, checked.stderr
+    assert (
+        "| WARN | MaxQuant | 1.5, 1.6, 2.x | peptidoform |  | `q_value` | `n_psms` |"
+        in checked.stdout
+    )
     assert "| WARN | DIA-NN | 2.x | peptidoform_ion |  | `is_unique` |  |" in checked.stdout
+    strict = run(
+        "apb-catalog", "check", "anndata_spec_alpha", "--fail-on", "recommended", "--format", "md"
+    )
+    assert strict.returncode == 1
+    assert "| FAIL | MaxQuant | 1.5, 1.6, 2.x | peptidoform |" in strict.stdout
 
 
 def test_the_check_names_every_field_of_one_software() -> None:
