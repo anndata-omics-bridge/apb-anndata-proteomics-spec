@@ -272,7 +272,11 @@ def retained_var(rule: str, level: str) -> set[str]:
 # Synthetic APB2 results for catalogue lookups.
 type VarColumns = Mapping[str, Sequence[float] | Sequence[str] | Sequence[bool]]
 
-KEYS: dict[str, str] = {"peptidoform_ion": "ProForma_ion", "protein": "Protein_Group"}
+KEYS: dict[str, str] = {
+    "peptidoform_ion": "ProForma_ion",
+    "peptide": "ProForma_peptide",
+    "protein": "Protein_Group",
+}
 DIANN_ION: VarColumns = {
     "ProForma_peptidoform": ["PEPTIDE", "PEPTIDEK"],
     "Precursor_Charge": [2.0, 3.0],

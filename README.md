@@ -12,20 +12,28 @@ Run the commands from this repository's folder, with [apb2](https://github.com/a
 ```bash
 uv sync --group dev
 uv run apb-catalog check anndata_spec_alpha           # every packaged APB2 rule level
-uv run apb-catalog check anndata_spec_alpha DIA-NN    # one software, field by field
+uv run apb-catalog check anndata_spec_alpha dia-nn    # one software, field by field
 ```
 
-The check reads APB2's packaged rules, no vendor files. Each line is a rule level: `FAIL` misses a required field (the command then exits 1), `WARN` a recommended one, `PASS` none. The first lines:
+The check reads APB2's packaged rules, no vendor files. Each row is a rule level: `FAIL` misses a required field (the command then exits 1), `WARN` a recommended one, `PASS` none. The whole check as Markdown tables, one page per requirement a level fails on (`--fail-on`), written by `make coverage`:
+
+- [failing on required](docs/coverage_required.md): the default; a missing recommended field warns
+- [failing on recommended](docs/coverage_recommended.md): a missing required or recommended field fails
+- [failing on optional](docs/coverage_optional.md): any missing field fails
+
+The first rows in the terminal, failing on required:
 
 ```text
-WARN  AlphaDIA 1.10 peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
-WARN  AlphaDIA 1.12 peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
-WARN  AlphaDIA 2.x peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
-WARN  AlphaDIA 2.x protein: missing gene_name recommended, organism recommended, protein_description optional, n_peptides_used recommended, is_contaminant recommended, q_value recommended
-WARN  AlphaPept 0.5 peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
-WARN  DIA-NN 1.0–1.7 peptidoform_ion: missing is_unique recommended
-WARN  DIA-NN 1.0–1.7 protein: missing organism recommended, protein_description optional, n_peptides_used recommended, is_contaminant recommended
-WARN  DIA-NN 1.8–1.9 peptidoform_ion: missing is_unique recommended
+  Verdict   Software        Version         Level             Missing required   Missing recommended                                             Missing optional
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  WARN      AlphaDIA        1.10            peptidoform_ion                      is_unique, protein_ids, q_value
+  WARN      AlphaDIA        1.12            peptidoform_ion                      is_unique, protein_ids, q_value
+  WARN      AlphaDIA        2.x             peptidoform_ion                      is_unique, protein_ids, q_value
+  WARN      AlphaDIA        2.x             protein                              gene_name, organism, n_peptides_used, is_contaminant, q_value   protein_description
+  WARN      AlphaPept       0.5             peptidoform_ion                      is_unique, protein_ids, q_value
+  WARN      DIA-NN          1.0–1.7         peptidoform_ion                      is_unique
+  WARN      DIA-NN          1.0–1.7         protein                              organism, n_peptides_used, is_contaminant                       protein_description
+  WARN      DIA-NN          1.8–1.9         peptidoform_ion                      is_unique
 ```
 
 ## With data: export a result

@@ -20,14 +20,15 @@ FEATURE_KEYS: dict[QuantificationLevel, str] = {
 }
 _FIELDS = {
     "protein": ("protein_ids", "gene_name", "organism", "protein_description", "n_peptides_used"),
-    "peptide": ("protein_group", "protein_ids", "n_psms"),
-    "peptidoform": ("protein_group", "protein_ids", "sequence", "n_psms"),
+    "peptide": ("protein_group", "protein_ids", "is_unique", "n_psms"),
+    "peptidoform": ("protein_group", "protein_ids", "sequence", "is_unique", "n_psms"),
     "peptidoform_ion": (
         "protein_group",
         "protein_ids",
         "peptidoform",
         "sequence",
         "charge",
+        "is_unique",
         "n_psms",
     ),
 }
@@ -128,9 +129,26 @@ def _confidence(var: pd.DataFrame) -> None:
         if not values.dropna().between(0.0, 1.0).all():
             raise ValueError("experiment-wide q_value is outside [0, 1]")
         var["q_value"] = values
+    if "is_unique" in var:
+        var["is_unique"] = pd.array([_flag(value) for value in var["is_unique"]], dtype="boolean")
     for name in ("n_psms", "n_peptides_used"):
         if name in var:
             var[name] = var[name].astype("Int64")
+
+
+_FLAGS = {"yes": True, "no": False, "true": True, "false": False}
+
+
+def _flag(value: object) -> bool | None:
+    """A vendor's boolean: MaxQuant writes yes or no, Spectronaut True or False."""
+    if value is None or value is pd.NA or (isinstance(value, float) and np.isnan(value)):
+        return None
+    if isinstance(value, bool | np.bool_):
+        return bool(value)
+    flag = _FLAGS.get(str(value).strip().lower())
+    if flag is None:
+        raise ValueError(f"is_unique value {value!r} is not yes/no or true/false")
+    return flag
 
 
 def _ion_identity(var: pd.DataFrame) -> None:
@@ -158,7 +176,8 @@ def _parents(source: AnnData, target: AnnData, key: str) -> pd.Series:
         )
         groups = groups.where(groups.isin(parent_ids))
         source.var[key] = groups.astype("category")
-        if "protein_ids" in source.var:
+        # A vendor's own group-specific flag, read through the catalog, wins over the computed one.
+        if "protein_ids" in source.var and "is_unique" not in source.var:
             _annotate_uniqueness(source, target, groups)
         return groups
     if key not in source.var:

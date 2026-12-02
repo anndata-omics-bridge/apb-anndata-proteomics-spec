@@ -9,12 +9,12 @@ Problems met while implementing `anndata-proteomics-spec` against the 0.5.0 draf
 - Result: a valid SDRF cannot produce a compliant artifact without an ontology lookup the producer does not own
 - Ask: let the validator resolve labels, as it already fills labels from CURIEs (§CURIE columns), or make the CURIE a SHOULD when the label is present
 
-## `is_unique` has no engine source
+## `is_unique`: few engines write it
 
-- No engine among APB2's 21 rules writes a column with the draft's definition; every level reports it missing
-- It is computable only from `protein_ids`, `protein_group` and the group's members on the protein modality, so a single-level `.h5ad` without a protein modality cannot carry it
-- Engine flags such as DIA-NN `Proteotypic` or Spectronaut `PEP.IsProteotypic` measure a different thing (one protein, not one group)
-- Ask: say the producer computes it, and what to write when the protein modality is absent
+- Group-specific flags, the draft's meaning: MaxQuant `Unique (Groups)` (`yes`/`no`, peptide tables) and Spectronaut `PEP.IsProteinGroupSpecific`; the exporter reads both
+- Most engines write only a proteotypic flag (one protein, not one group): DIA-NN `Proteotypic`, Spectronaut `PEP.IsProteotypic`, MaxQuant `Unique (Proteins)`; proteotypic implies group-specific, but not the reverse
+- Elsewhere it is computable only from `protein_ids`, `protein_group` and the group's members on the protein modality, so a single-level `.h5ad` without a protein modality cannot carry it
+- Ask: say the producer computes it where the engine writes no group-specific flag, and what to write when the protein modality is absent
 
 ## `raw` as "unmodified engine output"
 

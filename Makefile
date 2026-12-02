@@ -1,7 +1,7 @@
 VENV_BIN := .venv/bin
 
 .DEFAULT_GOAL := help
-.PHONY: help sync format format-check lint typecheck deps test build check clean
+.PHONY: help sync format format-check lint typecheck deps test build check coverage clean
 
 help:  ## Show developer commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -35,6 +35,12 @@ build:  ## Build and validate source and wheel distributions
 
 check:  ## Run every merge-blocking quality gate
 	$(MAKE) format-check lint typecheck deps test build
+
+# The check exits 1 when a level fails; the page is written regardless, so make goes on.
+coverage:  ## Write docs/coverage_<level>.md, the catalog check failing on each requirement
+	-$(VENV_BIN)/apb-catalog check anndata_spec_alpha --format md --output docs/coverage_required.md
+	-$(VENV_BIN)/apb-catalog check anndata_spec_alpha --fail-on recommended --format md --output docs/coverage_recommended.md
+	-$(VENV_BIN)/apb-catalog check anndata_spec_alpha --fail-on optional --format md --output docs/coverage_optional.md
 
 clean:  ## Remove generated build and quality artifacts
 	$(VENV_BIN)/python -c "import shutil; [shutil.rmtree(path, ignore_errors=True) for path in ('build', 'dist', '.pytest_cache', '.ruff_cache')]"

@@ -5,6 +5,7 @@ from __future__ import annotations
 import polars as pl
 from apb_catalog.api import DataCatalog, catalog_table, rule_coverage
 
+from apb_anndata_proteomics_spec.features import feature_table
 from conftest import (
     DIANN_ION,
     catalogue_entries,
@@ -70,6 +71,25 @@ def test_an_ion_protein_group_is_its_protein_assignment() -> None:
     group = catalog.levels["peptidoform_ion"].var.get("protein_group")
     assert group is not None
     assert group.name == "Protein_IDs"
+
+
+def test_a_vendor_group_specific_flag_answers_is_unique() -> None:
+    """Spectronaut 15 writes PEP.IsProteinGroupSpecific, the spec's is_unique."""
+    parsed = result(
+        "spectronaut/v15/rules.json", ["FG_Quantity"], {"PEP_IsProteinGroupSpecific": [True, False]}
+    )
+    flag = DataCatalog(parsed, "anndata_spec_alpha").levels["peptidoform_ion"].var.get("is_unique")
+    assert flag is not None
+    assert flag.to_list() == [True, False]
+
+
+def test_the_export_reads_maxquant_yes_and_no_as_booleans() -> None:
+    """MaxQuant's Unique (Groups) is yes or no; the exported is_unique is a boolean."""
+    parsed = result(*MAXQUANT, var={"Unique_Groups": ["yes", "no"]}, level="peptide")
+    catalog = DataCatalog(parsed, "anndata_spec_alpha")
+    var, _ = feature_table("peptide", parsed.levels["peptide"], catalog)
+    assert var["is_unique"].dtype == "boolean"
+    assert var["is_unique"].to_list() == [True, False]
 
 
 def test_an_entry_id_names_the_field_apb_catalog_reads() -> None:
@@ -175,18 +195,17 @@ def test_packaged_verdicts() -> None:
 
 def test_the_check_fails_when_a_level_misses_a_required_field() -> None:
     """MaxQuant's peptidoform level has no ProForma peptidoform, so the check exits 1."""
-    checked = run("apb-catalog", "check", "anndata_spec_alpha")
+    checked = run("apb-catalog", "check", "anndata_spec_alpha", "--format", "md")
     assert checked.returncode == 1, checked.stderr
-    assert (
-        "FAIL  MaxQuant 1.5, 1.6, 2.x peptidoform: missing peptidoform required" in checked.stdout
-    )
-    assert "WARN  DIA-NN 2.x peptidoform_ion: missing is_unique recommended\n" in checked.stdout
+    assert "| FAIL | MaxQuant | 1.5, 1.6, 2.x | peptidoform | `peptidoform` |" in checked.stdout
+    assert "| WARN | DIA-NN | 2.x | peptidoform_ion |  | `is_unique` |  |" in checked.stdout
 
 
 def test_the_check_names_every_field_of_one_software() -> None:
     """The vendor's own columns and their origins are named."""
-    checked = run("apb-catalog", "check", "anndata_spec_alpha", "spectronaut")
-    assert "protein_group [origin=vendor] required: PG_ProteinGroups" in checked.stdout
-    assert "protein_ids [origin=vendor] required: PG_ProteinGroups" in checked.stdout
-    assert "q_value [origin=vendor] recommended: PG_Qvalue" in checked.stdout
-    assert "DIA-NN" not in checked.stdout
+    checked = run("apb-catalog", "check", "anndata_spec_alpha", "spectronaut", "--format", "md")
+    fields = checked.stdout
+    assert "| `protein_group` | origin=vendor | required | `PG_ProteinGroups` |" in fields
+    assert "| `protein_ids` | origin=vendor | required | `PG_ProteinGroups` |" in fields
+    assert "| `q_value` | origin=vendor | recommended | `PG_Qvalue` |" in fields
+    assert "DIA-NN" not in fields
