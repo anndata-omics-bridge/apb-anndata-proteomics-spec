@@ -1,4 +1,4 @@
-"""MIAPE feature fields, target filtering, and cross-modality links."""
+"""AnnData-Proteomics-Spec feature fields, target filtering, and cross-modality links."""
 
 from __future__ import annotations
 

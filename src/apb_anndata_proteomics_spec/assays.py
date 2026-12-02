@@ -1,4 +1,4 @@
-"""Match LFQ acquisition rows and read MIAPE observation metadata from SDRF."""
+"""Match LFQ acquisition rows and read the spec's observation metadata from SDRF."""
 
 from __future__ import annotations
 

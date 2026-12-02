@@ -1,9 +1,9 @@
-# MIAPE-AnnData export
+# AnnData-Proteomics-Spec export
 
 > [!WARNING]
 > **ALPHA — for testing and drafting only.** The specification is a draft and this output will change; not affiliated with or endorsed by HUPO-PSI.
 
-`anndata-proteomics-spec` exports label-free APB results against the public [MIAPE-AnnData 0.5.0 draft](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md). It reads a stored APB result or converts a vendor report with APB2.
+`anndata-proteomics-spec` exports label-free APB results against the public 0.5.0 draft of [AnnData-Proteomics-Spec](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec) ([schema](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md)). It reads a stored APB result or converts a vendor report with APB2.
 
 ```bash
 anndata-proteomics-spec report.tsv result.h5mu --params report.log.txt --sdrf samples.sdrf.tsv

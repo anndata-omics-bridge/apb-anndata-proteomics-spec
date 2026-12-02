@@ -1,4 +1,4 @@
-"""ALPHA, for testing the draft only: write a MIAPE-AnnData 0.5.0 artifact from APB levels.
+"""ALPHA, for testing the draft only: write an AnnData-Proteomics-Spec 0.5.0 artifact from APB levels.
 
 The specification is a draft and this output format will change. Not affiliated with or endorsed
 by HUPO-PSI.
@@ -161,7 +161,7 @@ def write_export(
     search_engine_version: str = "",
     search_database: str = "",
 ) -> None:
-    """Export label-free APB levels as one new MIAPE-AnnData draft artifact.
+    """Export label-free APB levels as one new AnnData-Proteomics-Spec 0.5.0 artifact.
 
     Args:
         parsed: An APB2 result, or the selected subset of its levels.
@@ -178,7 +178,7 @@ def write_export(
     levels = tuple(name for name in FEATURE_KEYS if name in parsed.levels)
     if not levels or len(levels) != len(parsed.levels):
         raise ValueError(
-            f"expected MIAPE levels from {list(FEATURE_KEYS)}, found {list(parsed.levels)}"
+            f"expected spec levels from {list(FEATURE_KEYS)}, found {list(parsed.levels)}"
         )
     suffix = ".h5ad" if len(levels) == 1 else ".h5mu"
     if output.suffix != suffix:
@@ -218,7 +218,7 @@ def write_export(
 
 
 def main() -> int:
-    """Run the MIAPE exporter."""
+    """Run the AnnData-Proteomics-Spec exporter."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="APB result or vendor report")
     parser.add_argument("output", type=Path, help="new .h5ad (one level) or .h5mu (several levels)")

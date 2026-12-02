@@ -3,7 +3,7 @@
 > [!WARNING]
 > **ALPHA — for testing and drafting only.** This implements a *draft* specification that is still changing; its output format will change with it. It is not affiliated with or endorsed by HUPO-PSI, and its output is not a validated or compliant artifact.
 
-APB extension for the HUPO-PSI [MIAPE-AnnData 0.5.0 draft](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md) of [AnnData-Proteomics-Spec](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec): an exporter and the `anndata_spec_alpha` catalog set for [apb-catalog](https://github.com/anndata-omics-bridge/apb-catalog).
+APB extension for the 0.5.0 draft of HUPO-PSI's [AnnData-Proteomics-Spec](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec) ([schema](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md)): an exporter and the `anndata_spec_alpha` catalog set for [apb-catalog](https://github.com/anndata-omics-bridge/apb-catalog).
 
 ```bash
 uv sync --group dev

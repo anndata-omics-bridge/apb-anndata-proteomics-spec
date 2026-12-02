@@ -3,7 +3,7 @@ _src_path: .
 author_email: wew@fgcz.ethz.ch
 author_name: Witold Wolski
 copyright_year: '2026'
-description: Alpha exporter and APB catalog plugin for the draft HUPO-PSI AnnData proteomics specification.
+description: Alpha exporter and APB catalog plugin for the draft HUPO-PSI AnnData-Proteomics-Spec.
 distribution_name: apb-anndata-proteomics-spec
 license_spdx: MIT
 package_name: apb_anndata_proteomics_spec

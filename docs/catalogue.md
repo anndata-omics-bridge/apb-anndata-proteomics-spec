@@ -3,7 +3,7 @@
 > [!WARNING]
 > **ALPHA — for testing and drafting only.** The specification is a draft and this output will change; not affiliated with or endorsed by HUPO-PSI.
 
-`apb-catalog check anndata_spec_alpha` checks the retained fields APB2 rules can supply for the public MIAPE-AnnData 0.5.0 draft. A passing rule covers the applicable catalog terms. The [exporter](export.md) checks actual data, SDRF requirements, and relationships between the modalities that will share a file.
+`apb-catalog check anndata_spec_alpha` checks the retained fields APB2 rules can supply for the public 0.5.0 draft of [AnnData-Proteomics-Spec](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec). A passing rule covers the applicable catalog terms. The [exporter](export.md) checks actual data, SDRF requirements, and relationships between the modalities that will share a file.
 
 - `protein_ids` maps group members on the protein modality and all mapped accessions on peptide-derived modalities where the vendor supplies them.
 - `q_value` maps experiment-wide feature scores from reviewed vendor columns. Per-run and spectral-library scores have separate meanings.
