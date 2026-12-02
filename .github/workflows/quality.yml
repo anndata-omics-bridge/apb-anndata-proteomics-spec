@@ -1,0 +1,85 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          version: "0.9.8"
+          enable-cache: true
+          cache-dependency-glob: "**/pyproject.toml"
+
+      # The siblings resolve from checkouts in full-check, so this job resolves nothing: formatting, lint and the build only.
+      - name: Check formatting
+        run: uvx ruff@0.16.10 format --check src tests
+
+      - name: Lint
+        run: uvx ruff@0.16.10 check src tests
+
+      - name: Build and check distributions
+        run: uv build && uvx twine check dist/*
+
+  full-check:
+    if: >-
+      vars.APB2_CI_ENABLED == 'true' &&
+      (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apb-miape
+    steps:
+      - name: Check out APB MIAPE
+        uses: actions/checkout@v6
+        with:
+          path: apb-miape
+
+      - name: Check out APB2
+        uses: actions/checkout@v6
+        with:
+          repository: anndata-omics-bridge/apb2
+          token: ${{ secrets.APB2_READ_TOKEN }}
+          path: apb2
+
+      - name: Check out APB Catalog
+        uses: actions/checkout@v6
+        with:
+          repository: anndata-omics-bridge/apb-catalog
+          token: ${{ secrets.APB2_READ_TOKEN }}
+          path: apb-catalog
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          version: "0.9.8"
+          enable-cache: true
+          cache-dependency-glob: "**/pyproject.toml"
+
+      - name: Synchronize complete environment
+        run: uv sync --group dev
+
+      - name: Run complete quality gate
+        run: make check

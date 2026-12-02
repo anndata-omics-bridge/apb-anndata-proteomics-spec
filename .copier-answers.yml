@@ -1,0 +1,11 @@
+# This file is managed by Copier. Do not edit it manually.
+_src_path: .
+author_email: wew@fgcz.ethz.ch
+author_name: Witold Wolski
+copyright_year: '2026'
+description: MIAPE-AnnData exporter and APB catalog plugin.
+distribution_name: apb-miape
+license_spdx: MIT
+package_name: apb_miape
+project_name: APB MIAPE
+python_min: '3.13'

@@ -1,0 +1,4 @@
+set,qualifier,value,definition
+miape,origin,vendor,"Parsed from the vendor's export, or computed by APB2 from the vendor's own marks."
+miape,origin,apb2,"Written by APB2's conversion in canonical form, whatever the vendor."
+miape,origin,unknown,The reviewer could not establish this.

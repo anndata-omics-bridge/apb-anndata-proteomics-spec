@@ -1,0 +1,113 @@
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[project]
+name = "apb-miape"
+version = "0.1.0"
+description = "MIAPE-AnnData exporter and APB catalog plugin."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Witold Wolski", email = "wew@fgcz.ethz.ch" },
+]
+dependencies = [
+    "anndata>=0.12",
+    "apb2",
+    "apb-catalog",
+    "mudata>=0.4.1,<0.5",
+    "numpy",
+    "pandas>=2.2,<4",
+    "polars>=1.43,<2",
+    "scipy",
+]
+
+[project.scripts]
+apb-miape = "apb_miape.exporter:main"
+
+# Installing apb-miape is what adds the set: apb-catalog finds it here.
+[project.entry-points."apb_catalog.sets"]
+miape = "apb_miape.catalogue"
+
+[dependency-groups]
+dev = [
+    "build>=1.3,<2",
+    "deptry>=0.24,<1",
+    "pre-commit>=4,<5",
+    "pyright==1.1.414",
+    "pytest>=9,<10",
+    "pytest-cov>=7,<8",
+    "ruff==0.16.10",
+    "twine>=6,<7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "ANN",
+    "B",
+    "C4",
+    "C90",
+    "E4",
+    "E7",
+    "E9",
+    "F",
+    "I",
+    "PGH",
+    "PIE",
+    "RUF",
+    "SIM",
+    "UP",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pyright]
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+reportImportCycles = "error"
+reportUnnecessaryTypeIgnoreComment = "error"
+reportImplicitOverride = "error"
+enableTypeIgnoreComments = false
+# pandas, AnnData and MuData still propagate Unknown through supported public operations, so
+# keep strict first-party checking while suppressing diagnostics with only that signal.
+reportMissingTypeStubs = "none"
+reportUnknownMemberType = "none"
+reportUnknownVariableType = "none"
+reportUnknownArgumentType = "none"
+reportUnknownParameterType = "none"
+reportUnknownLambdaType = "none"
+
+[tool.pytest.ini_options]
+addopts = ["--strict-config", "--strict-markers", "-ra"]
+testpaths = ["tests"]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["apb_miape"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+
+[tool.deptry]
+known_first_party = ["apb_miape"]
+
+[tool.uv.sources]
+apb2 = { path = "../apb2", editable = true }
+apb-catalog = { path = "../apb-catalog", editable = true }
