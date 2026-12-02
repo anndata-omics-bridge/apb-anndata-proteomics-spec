@@ -5,10 +5,37 @@
 
 APB extension for the 0.5.0 draft of HUPO-PSI's [AnnData-Proteomics-Spec](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec) ([schema](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md)): an exporter and the `anndata_spec_alpha` catalog set for [apb-catalog](https://github.com/anndata-omics-bridge/apb-catalog).
 
+Run the commands from this repository's folder, with [apb2](https://github.com/anndata-omics-bridge/apb2) and [apb-catalog](https://github.com/anndata-omics-bridge/apb-catalog) cloned next to it.
+
+## Without data: which vendors can supply the spec's fields
+
 ```bash
 uv sync --group dev
-uv run apb-catalog check anndata_spec_alpha
+uv run apb-catalog check anndata_spec_alpha           # every packaged APB2 rule level
+uv run apb-catalog check anndata_spec_alpha DIA-NN    # one software, field by field
+```
+
+The check reads APB2's packaged rules, no vendor files. Each line is a rule level: `FAIL` misses a required field (the command then exits 1), `WARN` a recommended one, `PASS` none. The first lines:
+
+```text
+WARN  AlphaDIA 1.10 peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
+WARN  AlphaDIA 1.12 peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
+WARN  AlphaDIA 2.x peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
+WARN  AlphaDIA 2.x protein: missing gene_name recommended, organism recommended, protein_description optional, n_peptides_used recommended, is_contaminant recommended, q_value recommended
+WARN  AlphaPept 0.5 peptidoform_ion: missing is_unique recommended, protein_ids recommended, q_value recommended
+WARN  DIA-NN 1.0–1.7 peptidoform_ion: missing is_unique recommended
+WARN  DIA-NN 1.0–1.7 protein: missing organism recommended, protein_description optional, n_peptides_used recommended, is_contaminant recommended
+WARN  DIA-NN 1.8–1.9 peptidoform_ion: missing is_unique recommended
+```
+
+## With data: export a result
+
+These need your own files; the names below are placeholders. The SDRF needs one row per acquisition with ontology IDs for organism, assay and disease ([export](docs/export.md)).
+
+```bash
+# a vendor report, converted by APB2 on the way
 uv run anndata-proteomics-spec report.tsv result.h5mu --params report.log.txt --sdrf samples.sdrf.tsv
+# a stored APB2 result, one level
 uv run anndata-proteomics-spec apb-result.h5mu protein.h5ad --level protein --sdrf samples.sdrf.tsv
 ```
 
