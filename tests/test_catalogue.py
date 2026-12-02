@@ -1,4 +1,4 @@
-"""The miape set: lookups by field name, its data's consistency, and its rule check."""
+"""The anndata_spec_alpha set: lookups by field name, its data's consistency, and its rule check."""
 
 from __future__ import annotations
 
@@ -29,13 +29,13 @@ def test_protein_columns_are_found_by_their_field_names() -> None:
         {"Genes": ["G1", "G2"], "Protein_Ids": ["P1", "P2"]},
         level="protein",
     )
-    catalog = DataCatalog(parsed, "miape")
+    catalog = DataCatalog(parsed, "anndata_spec_alpha")
     protein = catalog.levels["protein"]
     assert protein.var.keys() == {
         "gene_name",
         "protein_group",
         "protein_ids",
-    }, "miape's keys alone: a catalog composes only the sets named"
+    }, "anndata_spec_alpha's keys alone: a catalog composes only the sets named"
     assert protein.layers.keys() == {"raw"}
     genes = protein.var.get("gene_name")
     assert genes is not None
@@ -46,7 +46,7 @@ def test_protein_columns_are_found_by_their_field_names() -> None:
 def test_an_ion_level_answers_the_proposed_ion_modality() -> None:
     """The peptidoform-ion modality answers both vendor and APB fields."""
     parsed = result("diann/v2/rules.json", ["Ms1_Normalised", "Q_Value"], DIANN_ION)
-    catalog = DataCatalog(parsed, "miape")
+    catalog = DataCatalog(parsed, "anndata_spec_alpha")
     level = catalog.levels["peptidoform_ion"]
     assert level.var.keys() == {
         "charge",
@@ -54,7 +54,7 @@ def test_an_ion_level_answers_the_proposed_ion_modality() -> None:
         "peptidoform",
         "peptidoform_ion",
         "protein_group",
-    }, "miape's own keys"
+    }, "anndata_spec_alpha's own keys"
     assert level.var.name("peptidoform", origin="apb2") == "ProForma_peptidoform"
     assert level.layers.name("raw") == "Ms1_Normalised"
     ion = level.var.get("peptidoform_ion")
@@ -64,7 +64,9 @@ def test_an_ion_level_answers_the_proposed_ion_modality() -> None:
 
 def test_an_ion_protein_group_is_its_protein_assignment() -> None:
     """MaxQuant's ions carry the group's Protein IDs, the column APB2 links ions to proteins by."""
-    catalog = DataCatalog(result(*MAXQUANT, var={"Protein_IDs": ["P1", "P2"]}), "miape")
+    catalog = DataCatalog(
+        result(*MAXQUANT, var={"Protein_IDs": ["P1", "P2"]}), "anndata_spec_alpha"
+    )
     group = catalog.levels["peptidoform_ion"].var.get("protein_group")
     assert group is not None
     assert group.name == "Protein_IDs"
@@ -73,7 +75,7 @@ def test_an_ion_protein_group_is_its_protein_assignment() -> None:
 def test_an_entry_id_names_the_field_apb_catalog_reads() -> None:
     """``<source>/<version>/<level>/<slot>/<layer or table>/<column>``, as apb-catalog parses it:
     each id names the source, level, slot, ``varm`` table and column of its cataloged field."""
-    for row in catalog_table("miape").iter_rows(named=True):
+    for row in catalog_table("anndata_spec_alpha").iter_rows(named=True):
         source, _, level, attribute, key, column = row["entry_id"].split("/")
         assert (source, level, attribute) == (row["source"], row["level"], row["slot"])
         assert row["table"] == (key if attribute == "varm" else None)
@@ -160,7 +162,7 @@ def test_an_ion_protein_group_joins_the_protein_level() -> None:
 def test_packaged_verdicts() -> None:
     """No vendor column supplies the recommended ``is_unique``; the exporter computes it."""
     judged = (
-        rule_coverage("miape")
+        rule_coverage("anndata_spec_alpha")
         .filter(pl.col("verdict").is_not_null())
         .unique(["software", "software_version_pattern", "level"])
         .group_by("level")
@@ -173,7 +175,7 @@ def test_packaged_verdicts() -> None:
 
 def test_the_check_fails_when_a_level_misses_a_required_field() -> None:
     """MaxQuant's peptidoform level has no ProForma peptidoform, so the check exits 1."""
-    checked = run("apb-catalog", "check", "miape")
+    checked = run("apb-catalog", "check", "anndata_spec_alpha")
     assert checked.returncode == 1, checked.stderr
     assert (
         "FAIL  MaxQuant 1.5, 1.6, 2.x peptidoform: missing peptidoform required" in checked.stdout
@@ -183,7 +185,7 @@ def test_the_check_fails_when_a_level_misses_a_required_field() -> None:
 
 def test_the_check_names_every_field_of_one_software() -> None:
     """The vendor's own columns and their origins are named."""
-    checked = run("apb-catalog", "check", "miape", "spectronaut")
+    checked = run("apb-catalog", "check", "anndata_spec_alpha", "spectronaut")
     assert "protein_group [origin=vendor] required: PG_ProteinGroups" in checked.stdout
     assert "protein_ids [origin=vendor] required: PG_ProteinGroups" in checked.stdout
     assert "q_value [origin=vendor] recommended: PG_Qvalue" in checked.stdout

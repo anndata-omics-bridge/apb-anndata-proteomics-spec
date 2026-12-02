@@ -45,12 +45,12 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: apb-miape
+        working-directory: apb-anndata-proteomics-spec
     steps:
-      - name: Check out APB MIAPE
+      - name: Check out APB AnnData Proteomics Spec
         uses: actions/checkout@v6
         with:
-          path: apb-miape
+          path: apb-anndata-proteomics-spec
 
       - name: Check out APB2
         uses: actions/checkout@v6

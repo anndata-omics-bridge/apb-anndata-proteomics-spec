@@ -1,6 +1,6 @@
 # Comments on the MIAPE-AnnData 0.5.0 draft
 
-Problems met while implementing `apb-miape` against the [0.5.0 draft](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md), one item each, for a comment to the working group. Evidence is APB2's 21 packaged rules and the `apb-catalog check miape` coverage.
+Problems met while implementing `anndata-proteomics-spec` against the [0.5.0 draft](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md), one item each, for a comment to the working group. Evidence is APB2's 21 packaged rules and the `apb-catalog check anndata_spec_alpha` coverage.
 
 ## Ontology CURIEs that SDRF does not carry
 
@@ -43,5 +43,5 @@ Problems met while implementing `apb-miape` against the [0.5.0 draft](https://gi
 
 ## Step-1 accession
 
-- No Quantification CV term exists for reading engine output; `apb-miape` writes `PLACEHOLDER:engine_output_read`
+- No Quantification CV term exists for reading engine output; `anndata-proteomics-spec` writes `PLACEHOLDER:engine_output_read`
 - Ask: publish the placeholder names producers should use until the CV is released, so artifacts from different producers agree

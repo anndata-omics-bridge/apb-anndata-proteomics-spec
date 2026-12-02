@@ -125,7 +125,7 @@ def diann(tmp_path: Path) -> DiannInput:
 
 
 def run(tool: str, *argv: str) -> subprocess.CompletedProcess[str]:
-    """Run one of the environment's commands, ``apb-catalog`` or ``apb-miape``."""
+    """Run one of the environment's commands, ``apb-catalog`` or ``anndata-proteomics-spec``."""
     executable = Path(sys.executable).parent / tool
     return subprocess.run(
         [str(executable), *argv], capture_output=True, text=True, check=False, timeout=600
@@ -149,14 +149,20 @@ def export_sources(adata: ad.AnnData | md.MuData) -> dict[str, Any]:
 
 # The set's own tables, read as plain CSV rows.
 def _catalogue_rows(table: str) -> list[dict[str, str]]:
-    text = resources.files("apb_miape.catalogue").joinpath(f"{table}.csv").read_text("utf-8")
+    text = (
+        resources.files("apb_anndata_proteomics_spec.catalogue")
+        .joinpath(f"{table}.csv")
+        .read_text("utf-8")
+    )
     return list(csv.DictReader(io.StringIO(text)))
 
 
 @cache
 def _version_patterns() -> dict[tuple[str, str], str]:
     """Each software version, as entries label it, to the version pattern of its APB2 rule."""
-    rows = rule_coverage("miape").select("software", "version", "software_version_pattern")
+    rows = rule_coverage("anndata_spec_alpha").select(
+        "software", "version", "software_version_pattern"
+    )
     return {
         (software, version): pattern for software, version, pattern in rows.unique().iter_rows()
     }

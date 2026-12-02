@@ -1,4 +1,8 @@
-"""Build and write a MIAPE-AnnData 0.5.0 draft artifact from APB levels."""
+"""ALPHA, for testing the draft only: write a MIAPE-AnnData 0.5.0 artifact from APB levels.
+
+The specification is a draft and this output format will change. Not affiliated with or endorsed
+by HUPO-PSI.
+"""
 
 from __future__ import annotations
 
@@ -26,8 +30,8 @@ from apb2.api import (
 )
 from apb_catalog.api import DataCatalog
 
-from apb_miape.assays import Assays
-from apb_miape.features import FEATURE_KEYS, feature_mapping, feature_table
+from apb_anndata_proteomics_spec.assays import Assays
+from apb_anndata_proteomics_spec.features import FEATURE_KEYS, feature_mapping, feature_table
 
 
 def _search_parameters(parsed: ParsedLevels) -> dict[str, JsonValue]:
@@ -73,8 +77,8 @@ def _dataset_metadata(
         "search_engine": engine,
         "search_engine_version": engine_version,
         "labeling_type": "LFQ",
-        "loader": "apb-miape",
-        "loader_version": version("apb-miape"),
+        "loader": "anndata-proteomics-spec",
+        "loader_version": version("apb-anndata-proteomics-spec"),
         "loaded_at": datetime.now(UTC).isoformat(),
         "sdrf_file": sdrf.name,
         **({"search_database": search_database} if search_database else {}),
@@ -99,7 +103,7 @@ def _provenance(
                     "name": "Read engine output",
                     "input_layer": None,
                     "output_layer": "raw",
-                    "software": "apb-miape",
+                    "software": "anndata-proteomics-spec",
                     "software_version": loader_version,
                     "params": {"levels": sources, **fdr},
                 }
@@ -185,7 +189,7 @@ def write_export(
     metadata = _dataset_metadata(
         parsed, sdrf, search_engine, search_engine_version, search_database
     )
-    catalog = DataCatalog(parsed, "miape")
+    catalog = DataCatalog(parsed, "anndata_spec_alpha")
     assays = Assays(sdrf)
     modalities: dict[str, ad.AnnData] = {}
     sources: dict[str, dict[str, JsonValue]] = {}

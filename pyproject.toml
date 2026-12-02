@@ -3,9 +3,10 @@ requires = ["uv_build>=0.9.26,<0.10.0"]
 build-backend = "uv_build"
 
 [project]
-name = "apb-miape"
-version = "0.1.0"
-description = "MIAPE-AnnData exporter and APB catalog plugin."
+name = "apb-anndata-proteomics-spec"
+version = "0.1.0a1"
+description = "Alpha: exporter and APB catalog plugin for the draft HUPO-PSI AnnData proteomics specification (MIAPE-AnnData 0.5.0)."
+classifiers = ["Development Status :: 3 - Alpha"]
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
@@ -25,11 +26,11 @@ dependencies = [
 ]
 
 [project.scripts]
-apb-miape = "apb_miape.exporter:main"
+anndata-proteomics-spec = "apb_anndata_proteomics_spec.exporter:main"
 
-# Installing apb-miape is what adds the set: apb-catalog finds it here.
+# Installing apb-anndata-proteomics-spec is what adds the set: apb-catalog finds it here.
 [project.entry-points."apb_catalog.sets"]
-miape = "apb_miape.catalogue"
+anndata_spec_alpha = "apb_anndata_proteomics_spec.catalogue"
 
 [dependency-groups]
 dev = [
@@ -98,7 +99,7 @@ xfail_strict = true
 
 [tool.coverage.run]
 branch = true
-source = ["apb_miape"]
+source = ["apb_anndata_proteomics_spec"]
 
 [tool.coverage.report]
 fail_under = 80
@@ -106,7 +107,7 @@ show_missing = true
 skip_covered = true
 
 [tool.deptry]
-known_first_party = ["apb_miape"]
+known_first_party = ["apb_anndata_proteomics_spec"]
 
 [tool.uv.sources]
 apb2 = { path = "../apb2", editable = true }

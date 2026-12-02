@@ -89,7 +89,7 @@ def feature_table(
     columns = {
         column: values.to_list()
         for column in (key, *_FIELDS[name], "q_value")
-        if (values := fields.get(f"miape:{column}")) is not None
+        if (values := fields.get(f"aps:{column}")) is not None
     }
     if key not in columns:
         raise ValueError(f"{name} requires the catalog field {key!r}")

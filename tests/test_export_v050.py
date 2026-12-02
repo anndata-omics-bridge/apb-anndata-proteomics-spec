@@ -16,9 +16,9 @@ import polars as pl
 import pytest
 from apb2.api import FinalLayerTable, ParsedLevel, ParseRuleCompiler, write_parsed_levels
 
-from apb_miape.assays import Assays
-from apb_miape.exporter import main, write_export
-from apb_miape.features import feature_mapping
+from apb_anndata_proteomics_spec.assays import Assays
+from apb_anndata_proteomics_spec.exporter import main, write_export
+from apb_anndata_proteomics_spec.features import feature_mapping
 from conftest import RUNS, DiannInput, run
 
 _HEADERS: tuple[str, ...] = (
@@ -88,7 +88,7 @@ def test_cli_export_of_vendor_report(
         "--sdrf",
         str(_sdrf(tmp_path)),
     ]
-    monkeypatch.setattr(sys, "argv", ["apb-miape", *args])
+    monkeypatch.setattr(sys, "argv", ["anndata-proteomics-spec", *args])
     assert main() == 0
 
     data = md.read_h5mu(output)
@@ -137,16 +137,16 @@ def test_cli_export_of_stored_apb_level(
     parsed = ParseRuleCompiler.detect(diann.report, diann.log, ("protein",)).compile().parse()
     apb = tmp_path / "apb.h5ad"
     write_parsed_levels(parsed, apb)
-    output = tmp_path / "miape.h5ad"
+    output = tmp_path / "export.h5ad"
     args = (str(apb), str(output), "--sdrf", str(_sdrf(tmp_path)), "--level", "protein")
-    monkeypatch.setattr(sys, "argv", ["apb-miape", *args])
+    monkeypatch.setattr(sys, "argv", ["anndata-proteomics-spec", *args])
     assert main() == 0
     artifact = ad.read_h5ad(output)
     assert artifact.uns["miape_anndata_spec"] == "0.5.0"
     assert artifact.uns["level"] == "protein"
     assert "feature_mapping" not in artifact.varp
     assert set(_provenance(artifact)) == {"protein"}
-    assert (retry := run("apb-miape", *args)).returncode == 1
+    assert (retry := run("anndata-proteomics-spec", *args)).returncode == 1
     assert "refusing to overwrite" in retry.stderr
 
 

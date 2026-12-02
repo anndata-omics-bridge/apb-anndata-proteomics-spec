@@ -1,10 +1,13 @@
 # MIAPE-AnnData export
 
-`apb-miape` exports label-free APB results against the public [MIAPE-AnnData 0.5.0 draft](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md). It reads a stored APB result or converts a vendor report with APB2.
+> [!WARNING]
+> **ALPHA — for testing and drafting only.** The specification is a draft and this output will change; not affiliated with or endorsed by HUPO-PSI.
+
+`anndata-proteomics-spec` exports label-free APB results against the public [MIAPE-AnnData 0.5.0 draft](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/blob/200b9c52f78f707a4b711191cb49b6aa533a9bce/schemas/miape-anndata/0.5.0/schema.md). It reads a stored APB result or converts a vendor report with APB2.
 
 ```bash
-apb-miape report.tsv result.h5mu --params report.log.txt --sdrf samples.sdrf.tsv
-apb-miape apb-result.h5mu protein.h5ad --level protein --sdrf samples.sdrf.tsv
+anndata-proteomics-spec report.tsv result.h5mu --params report.log.txt --sdrf samples.sdrf.tsv
+anndata-proteomics-spec apb-result.h5mu protein.h5ad --level protein --sdrf samples.sdrf.tsv
 ```
 
 - Supply one SDRF row per acquisition, with `comment[data file]`, an LFQ label, biological and technical replicates, and organism and assay accessions. Human samples also require a disease accession, including `PATO:0000461` for healthy samples. The exporter accepts bare CURIEs or SDRF `NT=…;AC=…` values and checks their syntax. Validator-populated fields such as ontology labels are left to a validator.

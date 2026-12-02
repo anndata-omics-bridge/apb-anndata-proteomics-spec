@@ -3,9 +3,9 @@ _src_path: .
 author_email: wew@fgcz.ethz.ch
 author_name: Witold Wolski
 copyright_year: '2026'
-description: MIAPE-AnnData exporter and APB catalog plugin.
-distribution_name: apb-miape
+description: Alpha exporter and APB catalog plugin for the draft HUPO-PSI AnnData proteomics specification.
+distribution_name: apb-anndata-proteomics-spec
 license_spdx: MIT
-package_name: apb_miape
-project_name: APB MIAPE
+package_name: apb_anndata_proteomics_spec
+project_name: APB AnnData Proteomics Spec
 python_min: '3.13'

@@ -1,0 +1,2 @@
+set,prefix,definition,kind_definition,purpose,used_by
+anndata_spec_alpha,aps,Retained APB fields used by the MIAPE-AnnData 0.5.0 exporter.,The target field name and its requirement for the indicated modality.,Static field coverage for the MIAPE-AnnData export.,apb-miape

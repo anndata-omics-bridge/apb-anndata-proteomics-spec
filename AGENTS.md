@@ -1,4 +1,4 @@
-# APB MIAPE — agent rules
+# APB AnnData Proteomics Spec — agent rules
 
 The closest `AGENTS.md` wins. Explicit user instructions override this file.
 
@@ -7,10 +7,11 @@ The closest `AGENTS.md` wins. Explicit user instructions override this file.
 - This repository is public and implements the 0.5.0 draft, publicly circulated for implementation in [AnnData-Proteomics-Spec](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec)
 - Earlier drafts were internal to their working group: never put their content, field discussion or export here, in docs or in commit messages. The earlier history is in the private `apb-miape-archive`
 - No PyPI release or Pages site yet
+- Alpha, for testing and drafting: README, docs and `--help` say so, and that it is not affiliated with HUPO-PSI; keep it that way until the specification is released
 
 ## What the package is
 
-- `src/apb_miape/catalogue/` defines the `miape` set for the 0.5.0 exporter. `src/apb_miape/exporter.py` implements the `apb-miape` command.
+- `src/apb_anndata_proteomics_spec/catalogue/` defines the `anndata_spec_alpha` set (prefix `aps:`) for the 0.5.0 exporter. `src/apb_anndata_proteomics_spec/exporter.py` implements the `anndata-proteomics-spec` command.
 - [Catalog coverage](docs/catalogue.md) and [export usage](docs/export.md) document the 0.5.0 implementation.
 - Every problem met while implementing the draft gets one short item in [draft comments](docs/draft_comments.md), for the comment to the working group.
 - Tests use only the sibling packages' `api` modules and their command lines
