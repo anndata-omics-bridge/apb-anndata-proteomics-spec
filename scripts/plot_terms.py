@@ -32,15 +32,18 @@ terms = (
     .unique()
 )
 tools = coverage.group_by("level").agg(pl.col("software").n_unique().alias("tools"))
-# Per tool: the vendor's own column if it has one, else a column APB2 computes.
+# Per tool: the tool's own column if it has one, else a column APB2 computes, else apb-fasta's.
+RANK = {"quant software": 0, "apb2": 1, "apb-fasta": 2}
 per_tool = (
     coverage.filter(pl.col("present") == "true")
     .group_by("level", "key", "software")
-    .agg((pl.col("qualifier.origin") == "vendor").any().alias("vendor"))
+    .agg(pl.col("supplied_by").replace_strict(RANK, return_dtype=pl.Int64).min().alias("by"))
 )
 supplied = per_tool.group_by("level", "key").agg(
     pl.len().alias("n_tools"),
-    pl.col("vendor").sum().alias("n_vendor"),
+    (pl.col("by") == 0).sum().alias("n_vendor"),
+    (pl.col("by") == 1).sum().alias("n_apb2"),
+    (pl.col("by") == 2).sum().alias("n_fasta"),
     pl.col("software").sort().str.join(", ").alias("which"),
 )
 table = (
@@ -49,14 +52,15 @@ table = (
     .with_columns(
         pl.col("n_tools").fill_null(0),
         pl.col("n_vendor").fill_null(0),
+        pl.col("n_apb2").fill_null(0),
+        pl.col("n_fasta").fill_null(0),
         pl.col("which").fill_null(""),
     )
-    .with_columns((pl.col("n_tools") - pl.col("n_vendor")).alias("n_apb2"))
     .with_columns(pl.col("requirement").replace_strict(ORDER).alias("rank"))
     .sort("level", "rank", "n_tools", descending=[False, False, True])
     .drop("rank")
 )
-table.select("level", "key", "requirement", "n_tools", "n_vendor", "n_apb2", "tools", "which").write_csv(
+table.select("level", "key", "requirement", "n_tools", "n_vendor", "n_apb2", "n_fasta", "tools", "which").write_csv(
     out / "terms_by_tools.tsv", separator="\t"
 )
 
@@ -73,6 +77,7 @@ for ax, level in zip(axes, LEVELS, strict=True):
     values = rows.get_column("n_tools").to_list()[::-1]
     vendor = rows.get_column("n_vendor").to_list()[::-1]
     apb2 = rows.get_column("n_apb2").to_list()[::-1]
+    fasta = rows.get_column("n_fasta").to_list()[::-1]
     reqs = rows.get_column("requirement").to_list()[::-1]
     y = range(len(labels))
     colors = [COLORS[r] for r in reqs]
@@ -81,6 +86,11 @@ for ax, level in zip(axes, LEVELS, strict=True):
     ax.barh(
         hatched, [apb2[i] for i in hatched], left=[vendor[i] for i in hatched], height=0.62,
         color="white", edgecolor=[colors[i] for i in hatched], hatch="////", linewidth=1.2,
+    )
+    dotted = [i for i, value in enumerate(fasta) if value]
+    ax.barh(
+        dotted, [fasta[i] for i in dotted], left=[vendor[i] + apb2[i] for i in dotted], height=0.62,
+        color="white", edgecolor=[colors[i] for i in dotted], hatch="....", linewidth=1.2,
     )
     for yi, v in zip(y, values, strict=True):
         ax.text(v + 0.25, yi, str(v), va="center", fontsize=8.5, color=INK2)
@@ -95,18 +105,20 @@ for ax, level in zip(axes, LEVELS, strict=True):
     ax.tick_params(axis="x", colors=INK2, labelsize=8.5)
     ax.grid(axis="x", color="#ececec", linewidth=0.8)
     ax.set_axisbelow(True)
-axes[-1].set_xlabel("Tools supplying the term in at least one version; solid: the tool's own column, hatched: computed by APB2\n(dashed line: tools with the level)",
+axes[-1].set_xlabel("Tools supplying the term in at least one version; solid: the tool's own column, hatched: computed by APB2,\ndotted: written by apb-fasta after conversion (dashed line: tools with the level)",
                     fontsize=9, color=INK2)
 handles = [plt.Rectangle((0, 0), 1, 1, color=COLORS[r]) for r in ORDER] + [
-    plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=INK2, hatch="////")
+    plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=INK2, hatch="////"),
+    plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor=INK2, hatch="...."),
 ]
 fig.subplots_adjust(top=1 - 1.25 / fig.get_figheight())
 fig.text(0.02, 1 - 0.25 / fig.get_figheight(), "AnnData-Proteomics-Spec 0.5.0 terms supplied by APB2's packaged rules",
          ha="left", va="top", fontsize=11.5, color=INK)
-fig.legend(handles, [LABELS.get(r, r) for r in ORDER] + ["computed by APB2, not a tool column"], loc="upper left", ncol=3, frameon=False,
+fig.legend(handles, [LABELS.get(r, r) for r in ORDER] + ["computed by APB2, not a tool column", "apb-fasta, after conversion"], loc="upper left", ncol=3, frameon=False,
            fontsize=8.5, bbox_to_anchor=(0.01, 1 - 0.5 / fig.get_figheight()))
 axes[-1].text(-0.2, -0.3, "* MaxQuant: ProForma_peptidoform_unlocalized, modifications at unknown positions "
-              "([UNIMOD:35]?PEPTMIDEK);\n  the spec does not yet say whether its peptidoform admits that.",
+              "([UNIMOD:35]?PEPTMIDEK);\n  the spec does not yet say whether its peptidoform admits that. "
+              "apb-fasta's is_unique is null where the tool assigns no protein group.",
               transform=axes[-1].transAxes, ha="left", va="top", fontsize=8, color=INK2)
 fig.savefig(out / "terms_by_tools.png", dpi=160, bbox_inches="tight", facecolor="white")
-print(table.select("level", "key", "requirement", "n_tools", "n_vendor", "n_apb2", "tools"))
+print(table.select("level", "key", "requirement", "n_tools", "n_vendor", "n_apb2", "n_fasta", "tools"))

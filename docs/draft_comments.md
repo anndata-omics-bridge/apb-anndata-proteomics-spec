@@ -16,6 +16,13 @@ Problems met while implementing `anndata-proteomics-spec` against the 0.5.0 draf
 - Elsewhere it is computable only from `protein_ids`, `protein_group` and the group's members on the protein modality, so a single-level `.h5ad` without a protein modality cannot carry it
 - Ask: say the producer computes it where the engine writes no group-specific flag, and what to write when the protein modality is absent
 
+## `is_unique`: the name reads as proteotypic
+
+- In common usage a "unique peptide" maps to one protein; engines follow it: MaxQuant `Unique (Proteins)`, and `Unique (Groups)` for the group case
+- The draft's `is_unique` means group-specific: a peptide of proteins A and B, grouped together, is unique but not proteotypic
+- Readers and producers will map engine "unique" columns to it and get the proteotypic meaning
+- Ask: rename to `is_group_specific`, or state the difference from proteotypic in the field's first sentence
+
 ## `raw` as "unmodified engine output"
 
 - An engine's principal quantity is often already normalised: DIA-NN `Precursor.Normalised`, MaxQuant `LFQ intensity`

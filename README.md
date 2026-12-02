@@ -13,6 +13,7 @@ Run the commands from this repository's folder, with [apb2](https://github.com/a
 uv sync --group dev
 uv run apb-catalog check anndata_spec_alpha           # every packaged APB2 rule level
 uv run apb-catalog check anndata_spec_alpha dia-nn    # one software, field by field
+uv run apb-catalog check anndata_spec_alpha --with apb-fasta   # count the fields apb-fasta adds after conversion
 ```
 
 The check reads APB2's packaged rules, no vendor files. Each row is a rule level: `FAIL` misses a required field (the command then exits 1), `WARN` a recommended one, `PASS` none. The whole check as Markdown tables, one page per requirement a level fails on (`--fail-on`), written by `make coverage`:
@@ -21,7 +22,7 @@ The check reads APB2's packaged rules, no vendor files. Each row is a rule level
 - [failing on recommended](docs/coverage_recommended.md): a missing required or recommended field fails
 - [failing on optional](docs/coverage_optional.md): any missing field fails
 
-How many tools supply each term of the spec, per level, in at least one version; hatched bars are columns APB2 computes, such as the ProForma `peptidoform_ion`, not columns the tool writes. The counts are in [terms_by_tools.tsv](docs/terms_by_tools.tsv), the long table behind them in [coverage.tsv](docs/coverage.tsv) (`apb-catalog check anndata_spec_alpha --format tsv`).
+How many tools supply each term of the spec, per level, in at least one version; hatched bars are columns APB2 computes, such as the ProForma `peptidoform_ion`, not columns the tool writes; dotted bars are columns apb-fasta writes from the search FASTA after conversion (`is_unique`, `protein_ids`). The counts are in [terms_by_tools.tsv](docs/terms_by_tools.tsv), the long table behind them in [coverage.tsv](docs/coverage.tsv) (`apb-catalog check anndata_spec_alpha --format tsv`).
 
 ![Spec terms supplied per level by APB2's packaged rules](docs/terms_by_tools.png)
 

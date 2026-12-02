@@ -41,6 +41,8 @@ _LINKS = {
         ("protein", "protein_group"),
     ),
 }
+# Fields a vendor and apb-fasta can both answer: the vendor's own first, then apb-fasta's.
+_ORIGINS = {"protein_ids": ("vendor", "apb_fasta"), "is_unique": ("vendor", "apb_fasta")}
 _DECOY = re.compile(r"^(?:rev(?:erse)?_|decoy_|xxx_)+", re.IGNORECASE)
 _CONTAMINANT = re.compile(r"^(?:con__|cont_)+", re.IGNORECASE)
 
@@ -86,12 +88,7 @@ def feature_table(
 ) -> tuple[pd.DataFrame, np.ndarray[tuple[int], np.dtype[np.intp]]]:
     """Return the canonical feature table and retained APB feature positions."""
     key = FEATURE_KEYS[name]
-    fields = catalog.levels[name].var
-    columns = {
-        column: values.to_list()
-        for column in (key, *_FIELDS[name], "q_value")
-        if (values := fields.get(f"aps:{column}")) is not None
-    }
+    columns = _catalog_columns(catalog, name, (key, *_FIELDS[name], "q_value"))
     if key not in columns:
         raise ValueError(f"{name} requires the catalog field {key!r}")
     features = pd.DataFrame(columns)
@@ -111,6 +108,22 @@ def feature_table(
     if name == "protein" and "apb_Contaminant" in level.var.frame.columns:
         var["is_contaminant"] = level.var.frame["apb_Contaminant"].to_numpy()[keep]
     return var, keep
+
+
+def _catalog_columns(
+    catalog: DataCatalog, name: QuantificationLevel, keys: tuple[str, ...]
+) -> dict[str, list[object]]:
+    """The values of each key the level answers; a key of ``_ORIGINS`` from its first origin."""
+    fields = catalog.levels[name].var
+    columns: dict[str, list[object]] = {}
+    for key in keys:
+        for origin in _ORIGINS.get(key, (None,)):
+            qualifiers = {} if origin is None else {"origin": origin}
+            values = fields.get(f"aps:{key}", **qualifiers)
+            if values is not None:
+                columns[key] = values.to_list()
+                break
+    return columns
 
 
 def _annotate_accessions(var: pd.DataFrame, name: str) -> None:
@@ -176,7 +189,8 @@ def _parents(source: AnnData, target: AnnData, key: str) -> pd.Series:
         )
         groups = groups.where(groups.isin(parent_ids))
         source.var[key] = groups.astype("category")
-        # A vendor's own group-specific flag, read through the catalog, wins over the computed one.
+        # A group-specific flag read through the catalog, the vendor's or apb-fasta's, wins over
+        # the computed one.
         if "protein_ids" in source.var and "is_unique" not in source.var:
             _annotate_uniqueness(source, target, groups)
         return groups

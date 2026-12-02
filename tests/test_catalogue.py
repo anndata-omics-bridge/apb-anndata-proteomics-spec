@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import polars as pl
+from apb2.api import JsonValue
 from apb_catalog.api import DataCatalog, catalog_table, rule_coverage
 
 from apb_anndata_proteomics_spec.features import feature_table
@@ -83,6 +86,41 @@ def test_a_vendor_group_specific_flag_answers_is_unique() -> None:
     assert flag.to_list() == [True, False]
 
 
+FASTA_RAN: dict[str, JsonValue] = {"fasta": {"provenance": {"peptide_verification": {}}}}
+FASTA_VALIDATION = {
+    "fasta_validation": pl.DataFrame(
+        {
+            "is_protein_group_specific": [True, False],
+            "fasta_matching_protein_ids": ["P1", "P1;P3"],
+        }
+    )
+}
+
+
+def test_apb_fasta_answers_where_the_vendor_writes_nothing() -> None:
+    """DIA-NN writes no group-specific flag: after apb-fasta, its flag is the export's is_unique,
+    while DIA-NN's own Protein.Ids stays the export's protein_ids."""
+    var = {**DIANN_ION, "ProForma_ion": ["PEPTIDE/2", "PEPTIDEK/3"], "Protein_Ids": ["P1", "P1;P2"]}
+    parsed = result(
+        "diann/v2/rules.json",
+        ["Ms1_Normalised"],
+        var,
+        varm=FASTA_VALIDATION,
+        metadata=FASTA_RAN,
+    )
+    catalog = DataCatalog(parsed, "anndata_spec_alpha")
+    table, _ = feature_table("peptidoform_ion", parsed.levels["peptidoform_ion"], catalog)
+    assert table["is_unique"].to_list() == [True, False]
+    assert table["protein_ids"].to_list() == ["P1", "P1;P2"]
+
+
+def test_without_apb_fasta_its_fields_are_absent() -> None:
+    """Before apb-fasta runs, a field only it would write reads as absent, as AnnData's get."""
+    parsed = result("diann/v2/rules.json", ["Ms1_Normalised"], DIANN_ION)
+    catalog = DataCatalog(parsed, "anndata_spec_alpha")
+    assert catalog.levels["peptidoform_ion"].var.get("is_unique") is None
+
+
 def test_the_export_reads_maxquant_yes_and_no_as_booleans() -> None:
     """MaxQuant's Unique (Groups) is yes or no; the exported is_unique is a boolean."""
     parsed = result(*MAXQUANT, var={"Unique_Groups": ["yes", "no"]}, level="peptide")
@@ -102,14 +140,19 @@ def test_an_entry_id_names_the_field_apb_catalog_reads() -> None:
         assert row["name"] == (key if attribute == "layers" else column)
 
 
+def _origin(entry: dict[str, Any]) -> str:
+    if entry["source"] == "apb-fasta":
+        return "apb_fasta"
+    return "apb2" if entry["reference"].startswith("ProForma_") else "vendor"
+
+
 def test_each_entry_declares_the_origin_of_its_source() -> None:
     """A software's entries hold the vendor's fields or the ProForma columns APB2 computes for
-    it."""
+    it; apb-fasta's entries the columns it writes after conversion."""
     wrong = [
         entry["entry_id"]
         for entry in catalogue_entries()
-        if entry["qualifiers"]["origin"]
-        != ("apb2" if entry["reference"].startswith("ProForma_") else "vendor")
+        if entry["qualifiers"]["origin"] != _origin(entry)
     ]
     assert wrong == []
 
@@ -152,17 +195,18 @@ def test_apb2_entries_name_columns_the_rules_write() -> None:
     assert unwritten == []
 
 
-def test_every_peptide_derived_level_names_a_protein_group() -> None:
-    """The draft requires ``protein_group`` on peptide, peptidoform and peptidoform_ion levels."""
-    missing = [
-        f"{rule} {level}"
+def test_a_protein_group_is_the_group_the_engine_assigned() -> None:
+    """Every ``protein_group`` entry names the column its rule marks ``protein_assignment``, the
+    group the engine's protein inference assigned; a list of matched proteins is ``protein_ids``."""
+    wrong = [
+        f"{rule} {level}: {entry['reference']}"
         for rule, level in packaged_rule_levels()
-        if level in ("peptide", "peptidoform", "peptidoform_ion")
-        and not any(
-            entry["qualifiers"]["kind"] == "protein_group" for entry in entries_for(rule, level)
-        )
+        for entry in entries_for(rule, level)
+        if entry["qualifiers"]["kind"] == "protein_group"
+        and "protein_assignment"
+        not in (declared_var_column(rule, level, entry["reference"]).get("roles") or [])
     ]
-    assert missing == []
+    assert wrong == []
 
 
 def test_an_ion_protein_group_joins_the_protein_level() -> None:
@@ -180,7 +224,8 @@ def test_an_ion_protein_group_joins_the_protein_level() -> None:
 
 
 def test_packaged_verdicts() -> None:
-    """No vendor column supplies the recommended ``is_unique``; the exporter computes it."""
+    """``rule_coverage`` counts apb-fasta's ``is_unique`` and ``protein_ids``; ion levels pass or
+    warn on a missing ``q_value``, protein levels warn."""
     judged = (
         rule_coverage("anndata_spec_alpha")
         .filter(pl.col("verdict").is_not_null())
@@ -190,7 +235,7 @@ def test_packaged_verdicts() -> None:
     )
     verdicts = dict(judged.iter_rows())
     assert verdicts["protein"] == ["warn"]
-    assert verdicts["peptidoform_ion"] == ["warn"]
+    assert verdicts["peptidoform_ion"] == ["pass", "warn"]
 
 
 def test_maxquant_peptidoform_is_its_unlocalized_proforma() -> None:

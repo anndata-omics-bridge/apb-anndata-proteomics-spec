@@ -2,3 +2,4 @@ set,qualifier,value,definition
 anndata_spec_alpha,origin,vendor,"Parsed from the vendor's export, or computed by APB2 from the vendor's own marks."
 anndata_spec_alpha,origin,apb2,"Written by APB2's conversion in canonical form, whatever the vendor."
 anndata_spec_alpha,origin,unknown,The reviewer could not establish this.
+anndata_spec_alpha,origin,apb_fasta,"Written by apb-fasta after conversion, from the search FASTA."
