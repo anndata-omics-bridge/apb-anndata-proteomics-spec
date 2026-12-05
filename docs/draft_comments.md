@@ -4,4 +4,4 @@ Problems met while implementing `anndata-proteomics-spec` against the 0.5.0 draf
 
 - [#23](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/issues/23): CURIEs, `is_unique`, `is_contaminant`, `is_decoy`, one `obs` index, placeholder names
 - [#24](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/issues/24), fix in [#25](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/pull/25): Spectronaut `EG.Qvalue` example
-- Not filed yet: peptidoform ion fields compared with what downstream tools read
+- [#26](https://github.com/HUPO-PSI/AnnData-Proteomics-Spec/issues/26): peptidoform ion fields compared with what downstream tools read and engines write ([figure](figures/key_by_target_and_tool_peptidoform_ion_v2.png))
