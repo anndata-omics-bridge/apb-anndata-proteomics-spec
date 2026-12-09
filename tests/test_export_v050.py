@@ -15,6 +15,7 @@ import pandas as pd
 import polars as pl
 import pytest
 from apb2.api import FinalLayerTable, ParsedLevel, ParseRuleCompiler, write_parsed_levels
+from scipy import sparse
 
 from apb_anndata_proteomics_spec.assays import Assays
 from apb_anndata_proteomics_spec.exporter import main, write_export
@@ -124,6 +125,7 @@ def test_cli_export_of_vendor_report(
     np.testing.assert_equal(ions.X, layers["raw"])
     assert np.isnan(ions.X).any()
     mapping = data.varp["feature_mapping"]
+    assert isinstance(mapping, sparse.csr_matrix)
     assert mapping.dtype == bool
     assert (mapping != mapping.T).nnz == 0
     for j, group in enumerate(ions.var["protein_group"], start=protein.n_vars):
