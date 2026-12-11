@@ -42,7 +42,7 @@ coverage:  ## Write docs/coverage_<level>.md, docs/coverage.tsv and the terms ch
 	-$(VENV_BIN)/apb-catalog check anndata_spec_alpha --fail-on recommended --format md --output docs/coverage_recommended.md
 	-$(VENV_BIN)/apb-catalog check anndata_spec_alpha --fail-on optional --format md --output docs/coverage_optional.md
 	-$(VENV_BIN)/apb-catalog check anndata_spec_alpha --format tsv --output docs/coverage.tsv
-	uv run --group plots python scripts/plot_terms.py docs/coverage.tsv src/apb_anndata_proteomics_spec/catalogue/terms.csv docs
+	uv run --group plots python scripts/plot_terms.py docs/coverage.tsv src/apb_anndata_proteomics_spec/catalogue/key_locations.csv docs
 
 clean:  ## Remove generated build and quality artifacts
 	$(VENV_BIN)/python -c "import shutil; [shutil.rmtree(path, ignore_errors=True) for path in ('build', 'dist', '.pytest_cache', '.ruff_cache')]"

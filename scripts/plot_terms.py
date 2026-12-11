@@ -1,9 +1,10 @@
 """Per level and term of anndata_spec_alpha: how many tools supply it (any version), as a TSV and
 a faceted horizontal bar chart. Run by `make coverage`:
 
-    python scripts/plot_terms.py COVERAGE_TSV TERMS_CSV OUT_DIR
+    python scripts/plot_terms.py COVERAGE_TSV KEY_LOCATIONS_CSV OUT_DIR
 
-COVERAGE_TSV is `apb-catalog check anndata_spec_alpha --format tsv`; TERMS_CSV the set's terms.csv.
+COVERAGE_TSV is `apb-catalog check anndata_spec_alpha --format tsv`; KEY_LOCATIONS_CSV the set's
+key_locations.csv.
 """
 
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import polars as pl
 
-coverage_tsv, terms_csv, out = (Path(arg) for arg in sys.argv[1:4])
+coverage_tsv, key_locations_csv, out = (Path(arg) for arg in sys.argv[1:4])
 
 LEVELS = ["protein", "peptide", "peptidoform", "peptidoform_ion"]
 ORDER = {"required": 0, "recommended": 1, "optional": 2, "": 3}
@@ -23,7 +24,7 @@ STARRED = {("peptidoform", "peptidoform")}
 
 coverage = pl.read_csv(coverage_tsv, separator="\t", infer_schema=False)
 terms = (
-    pl.read_csv(terms_csv, infer_schema=False)
+    pl.read_csv(key_locations_csv, infer_schema=False)
     .with_columns(
         pl.col("location").str.split("/").list.get(0).alias("level"),
         pl.col("requirement").fill_null(""),

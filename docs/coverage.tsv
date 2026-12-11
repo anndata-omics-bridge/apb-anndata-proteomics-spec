@@ -1,324 +1,324 @@
-set	fail_on	software	version	software_version_pattern	level	slot	table	name	key	kind	qualifier.origin	producer	requirement	needs	supplied_by	counted	present	verdict
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	layers		intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		pg	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	layers		precursor_intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		precursor_charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		pg_name	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var		pg_name	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			gene_name	gene_name			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	layers		pg_intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var		pg_name	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	layers		ms1_int_sum_apex_dn	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		protein_group	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	layers		Precursor_Normalised	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Precursor_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Protein_Ids	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Global_Q_Value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Protein_Group	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Protein_Group	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Genes	gene_name	gene_name	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	layers		PG_Normalised	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Protein_Group	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Global_PG_Q_Value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	layers		Precursor_Normalised	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Precursor_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Protein_Ids	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Global_Q_Value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Protein_Group	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Protein_Group	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Genes	gene_name	gene_name	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	layers		PG_MaxLFQ	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Protein_Group	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Global_PG_Q_Value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	layers		Ms1_Normalised	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Precursor_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Protein_Ids	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Global_Q_Value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Protein_Group	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Protein_Group	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Genes	gene_name	gene_name	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	layers		PG_MaxLFQ	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Protein_Group	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Global_PG_Q_Value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		Protein	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	layers		area	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		Proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		Protein_IDs	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		ProForma_peptide	sequence	sequence	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		ProForma_peptidoform_unlocalized	peptidoform	peptidoform	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		Unique_Groups	is_unique	is_unique	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var			n_psms	n_psms			optional			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		Proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		ProForma_peptide	sequence	sequence	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		Unique_Groups	is_unique	is_unique	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var			n_psms	n_psms			optional			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		Proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		Protein_IDs	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Protein_IDs	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Gene_names	gene_name	gene_name	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Protein_names	protein_description	protein_description	vendor		optional		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Razor_unique_peptides	n_peptides_used	n_peptides_used	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Potential_contaminant	is_contaminant	is_contaminant	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Protein_IDs	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Q_value	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	layers		Peak_intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		Precursor_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		Protein_Group	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	layers		abundance	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		master_quant_peptide_ion_charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		samesets_accessions	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		samesets_accessions	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		gene_name	gene_name	gene_name	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		description	protein_description	protein_description	vendor		optional		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	layers		abundance	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		samesets_accessions	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		Proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	layers		Normalized_Area	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		z	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		Accession	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	layers		abundance	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		master_quant_peptide_ion_charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		samesets_accessions	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		PrecursorCharge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProteinName	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var		ProForma_peptide	sequence	sequence	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var			n_psms	n_psms			optional			false	false	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	layers		Intensity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var		proteins	protein_ids	protein_ids	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	layers		FG_Quantity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		FG_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		PG_ProteinGroups	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var		PG_ProteinGroups	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			gene_name	gene_name			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	layers		PG_Quantity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var		PG_ProteinGroups	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var		PG_Qvalue	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		PEP_IsProteinGroupSpecific	is_unique	is_unique	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	layers		FG_Quantity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		FG_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		PG_ProteinGroups	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_ProteinGroups	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_Genes	gene_name	gene_name	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_Organisms	organism	organism	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	layers		PG_Quantity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_ProteinGroups	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	layers		FG_Quantity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		FG_Charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		PG_ProteinGroups	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		apb_Decoy	is_decoy	is_decoy	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var		PG_ProteinGroups	protein_group	protein_group	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			gene_name	gene_name			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			organism	organism			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			protein_description	protein_description			optional			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			n_peptides_used	n_peptides_used			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			is_contaminant	is_contaminant			recommended			false	false	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	layers		PG_Quantity	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var		PG_ProteinGroups	protein_ids	protein_ids	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var		PG_Qvalue	q_value	q_value	vendor		recommended		quant software	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		ProForma_peptide	sequence	sequence	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		recommended		apb2	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	layers		abundance	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		ProForma_ion	peptidoform_ion	peptidoform_ion	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		charge	charge	charge	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		protein_group	protein_group	protein_group	vendor				quant software	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var		ProForma_peptide	sequence	sequence	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var		ProForma_peptidoform	peptidoform	peptidoform	apb2		required		apb2	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	varm	fasta_validation	is_protein_group_specific	is_unique	is_unique	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var			n_psms	n_psms			optional			false	false	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	layers		abundance	raw	raw	vendor		required		quant software	true	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	protein_ids	apb_fasta	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var			q_value	q_value			recommended			false	false	warn
-anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var		protein_group	protein_group	protein_group	vendor				quant software	true	true	warn
+set	fail_on	software	version	software_version_pattern	level	slot	table	name	key	producer	requirement	needs	supplied_by	counted	present	verdict
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	1.10	^1\.10(?:\.|-|$)	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	layers		intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	1.12	^1\.12(?:\.|-|$)	peptidoform_ion	var		pg	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	layers		precursor_intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		precursor_charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	peptidoform_ion	var		pg_name	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var		pg_name	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			gene_name		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	layers		pg_intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var		pg_name	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaDIA	2.x	^2\.	protein	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	layers		ms1_int_sum_apex_dn	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		protein_group	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	AlphaPept	0.5	^0\.5\.	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	layers		Precursor_Normalised	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Precursor_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Protein_Ids	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Global_Q_Value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		Protein_Group	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Protein_Group	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Genes	gene_name		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	layers		PG_Normalised	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Protein_Group	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.0–1.7	^1\.[0-7](\.|$)	protein	var		Global_PG_Q_Value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	layers		Precursor_Normalised	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Precursor_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Protein_Ids	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Global_Q_Value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		Protein_Group	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Protein_Group	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Genes	gene_name		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	layers		PG_MaxLFQ	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Protein_Group	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	1.8–1.9	^1\.[89](\.|$)	protein	var		Global_PG_Q_Value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	layers		Ms1_Normalised	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Precursor_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Protein_Ids	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Global_Q_Value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		Protein_Group	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Protein_Group	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Genes	gene_name		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	layers		PG_MaxLFQ	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Protein_Group	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	DIA-NN	2.x	^2\..*	protein	var		Global_PG_Q_Value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		Protein	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	FragPipe	22–23	^2[23]\.	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	layers		area	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var		proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	i2MassChroQ	1.x	^1\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		Proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform_ion	var		Protein_IDs	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		ProForma_peptide	sequence		required		apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		ProForma_peptidoform_unlocalized	peptidoform		required		apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		Unique_Groups	is_unique		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var			n_psms		optional			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var		Proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptidoform	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		ProForma_peptide	sequence		required		apb2	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		Unique_Groups	is_unique		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var			n_psms		optional			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		Proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	peptide	var		Protein_IDs	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Protein_IDs	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Gene_names	gene_name		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Protein_names	protein_description		optional		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Razor_unique_peptides	n_peptides_used		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Potential_contaminant	is_contaminant		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Protein_IDs	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	MaxQuant	1.5, 1.6, 2.x	^(1\.5|1\.6|2\.)	protein	var		Q_value	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	layers		Peak_intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		Precursor_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		Protein_Group	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	MetaMorpheus	1.x	^1\.	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	layers		abundance	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		master_quant_peptide_ion_charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	peptidoform_ion	var		samesets_accessions	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		samesets_accessions	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		gene_name	gene_name		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		description	protein_description		optional		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	layers		abundance	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var		samesets_accessions	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	MSAngel	2.x	^2\..*	protein	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var		Proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	pb_custom	any	^.*$	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	layers		Normalized_Area	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		z	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var		Accession	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	PEAKS	13	^13(?:\.|\s|$)	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	layers		abundance	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		master_quant_peptide_ion_charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	ProlineStudio	2.x	^2\..*	peptidoform_ion	var		samesets_accessions	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		PrecursorCharge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	quantms	1.x	^v?1\..*	peptidoform_ion	var		ProteinName	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var		ProForma_peptide	sequence		required		apb2	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var		ProForma_peptidoform	peptidoform		required		apb2	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var			n_psms		optional			false	false	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	layers		Intensity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var		proteins	protein_ids		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Sage	0.x	^0\.	peptidoform	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	layers		FG_Quantity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		FG_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		PG_ProteinGroups	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var		PG_ProteinGroups	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			gene_name		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	layers		PG_Quantity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var		PG_ProteinGroups	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	19–20	^(19|20)\..*	protein	var		PG_Qvalue	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		PEP_IsProteinGroupSpecific	is_unique		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	layers		FG_Quantity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		FG_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		PG_ProteinGroups	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_ProteinGroups	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_Genes	gene_name		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_Organisms	organism		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	layers		PG_Quantity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var		PG_ProteinGroups	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	15	^15\..*	protein	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	layers		FG_Quantity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		FG_Charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		PG_ProteinGroups	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	peptidoform_ion	var		apb_Decoy	is_decoy				apb2	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var		PG_ProteinGroups	protein_group		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			gene_name		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			organism		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			protein_description		optional			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			n_peptides_used		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var			is_contaminant		recommended			false	false	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	layers		PG_Quantity	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var		PG_ProteinGroups	protein_ids		required		quant software	true	true	warn
+anndata_spec_alpha	required	Spectronaut	21	^21\..*	protein	var		PG_Qvalue	q_value		recommended		quant software	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		ProForma_peptide	sequence		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		ProForma_peptidoform	peptidoform		recommended		apb2	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	layers		abundance	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		ProForma_ion	peptidoform_ion		required		apb2	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		charge	charge		required		quant software	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform_ion	var		protein_group	protein_group				quant software	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var		ProForma_peptide	sequence		required		apb2	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var		ProForma_peptidoform	peptidoform		required		apb2	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	varm	fasta_validation	is_protein_group_specific	is_unique	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var			n_psms		optional			false	false	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	layers		abundance	raw		required		quant software	true	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	varm	fasta_validation	fasta_matching_protein_ids	protein_ids	apb-fasta	recommended	run `apb-fasta verify-peptides`	apb-fasta	false	true	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var			q_value		recommended			false	false	warn
+anndata_spec_alpha	required	WOMBAT-P	0.9.11	^0\.9\.11$	peptidoform	var		protein_group	protein_group				quant software	true	true	warn

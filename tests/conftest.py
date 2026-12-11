@@ -169,21 +169,19 @@ def _version_patterns() -> dict[tuple[str, str], str]:
 
 
 def catalogue_entries() -> list[dict[str, Any]]:
-    """The set's entries, one per ``catalog.csv`` entry id ``<source>/<version>/<level>/
-    <slot>/<layer or table>/<column>``, with its fields as ``source``, ``version``, ``level``,
-    ``location``, ``table`` and ``reference``, its versions' patterns as a list (``*`` every
-    version of the source) and its qualifiers, kind included; an entry's rows each add one
-    qualifier pair."""
+    """The set's entries, one per ``fields.csv`` row: its entry id ``<source>/<version>/<level>/
+    <slot>/<layer or table>/<column>`` and key, with the id's parts as ``source``, ``version``,
+    ``level``, ``location``, ``table`` and ``reference``, and its versions' patterns as a list
+    (``*`` every version of the source)."""
     patterns = _version_patterns()
-    entries: dict[str, dict[str, Any]] = {}
-    for row in _catalogue_rows("catalog"):
+    entries: list[dict[str, Any]] = []
+    for row in _catalogue_rows("fields"):
         entry_id = f"{row['source']}/{row['location']}/{row['name']}"
-        if entry_id not in entries:
-            source, version, level, location, key, column = entry_id.split("/")
-            entries[entry_id] = {
+        source, version, level, location, key, column = entry_id.split("/")
+        entries.append(
+            {
                 "entry_id": entry_id,
                 "key": row["key"],
-                "kind": row["kind"],
                 "basis": row["basis"],
                 "evidence_url": row["evidence_url"],
                 "source": source,
@@ -197,16 +195,24 @@ def catalogue_entries() -> list[dict[str, Any]]:
                     for (software, label), pattern in patterns.items()
                     if software == source and version in ("*", label)
                 ],
-                "qualifiers": {"kind": row["kind"]},
             }
-        if row["qualifier"]:
-            entries[entry_id]["qualifiers"][row["qualifier"]] = row["value"]
-    return list(entries.values())
+        )
+    return entries
+
+
+def writer(entry: Mapping[str, Any]) -> str:
+    """Who writes an entry's field: ``apb-fasta`` for its own entries, ``apb2`` for a
+    ``ProForma_`` or ``apb_`` column APB2 fixes, else ``vendor``."""
+    if entry["source"] == "apb-fasta":
+        return "apb-fasta"
+    if entry["reference"].startswith(("ProForma_", "apb_")):
+        return "apb2"
+    return "vendor"
 
 
 def vendor_entries() -> list[dict[str, Any]]:
-    """The entries of the vendors' own fields, not those APB2 or an app computes."""
-    return [entry for entry in catalogue_entries() if entry["qualifiers"]["origin"] == "vendor"]
+    """The entries of the vendors' own fields, not those APB2 or an app writes."""
+    return [entry for entry in catalogue_entries() if writer(entry) == "vendor"]
 
 
 def entries_for(rule: str, level: str) -> list[dict[str, Any]]:

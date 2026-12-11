@@ -1,2 +1,2 @@
-set,prefix,definition,kind_definition,purpose,used_by
-anndata_spec_alpha,aps,Retained APB fields used by the AnnData-Proteomics-Spec 0.5.0 exporter.,The target field name and its requirement for the indicated modality.,Static field coverage for the AnnData-Proteomics-Spec export.,anndata-proteomics-spec
+set,prefix,definition,purpose,used_by,producer,requires,instruction
+anndata_spec_alpha,aps,Retained APB fields used by the AnnData-Proteomics-Spec 0.5.0 exporter.,Static field coverage for the AnnData-Proteomics-Spec export.,anndata-proteomics-spec,apb-fasta,fasta.provenance.peptide_verification,run `apb-fasta verify-peptides`

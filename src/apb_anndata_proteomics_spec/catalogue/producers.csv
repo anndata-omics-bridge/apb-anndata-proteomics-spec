@@ -1,2 +1,0 @@
-set,producer,requires,instruction
-anndata_spec_alpha,apb-fasta,fasta.provenance.peptide_verification,run `apb-fasta verify-peptides`

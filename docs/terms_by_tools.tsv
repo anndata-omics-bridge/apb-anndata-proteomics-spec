@@ -6,30 +6,30 @@ peptide	is_unique	recommended	1	1	0	0	1	MaxQuant
 peptide	q_value	recommended	0	0	0	0	1	""
 peptide	n_psms	optional	0	0	0	0	1	""
 peptide	protein_group	""	1	1	0	0	1	MaxQuant
+peptidoform	raw	required	3	3	0	0	3	MaxQuant, Sage, WOMBAT-P
 peptidoform	sequence	required	3	0	3	0	3	MaxQuant, Sage, WOMBAT-P
 peptidoform	peptidoform	required	3	0	3	0	3	MaxQuant, Sage, WOMBAT-P
-peptidoform	raw	required	3	3	0	0	3	MaxQuant, Sage, WOMBAT-P
-peptidoform	is_unique	recommended	3	1	0	2	3	MaxQuant, Sage, WOMBAT-P
 peptidoform	protein_ids	recommended	3	2	0	1	3	MaxQuant, Sage, WOMBAT-P
+peptidoform	is_unique	recommended	3	1	0	2	3	MaxQuant, Sage, WOMBAT-P
 peptidoform	q_value	recommended	0	0	0	0	3	""
 peptidoform	n_psms	optional	0	0	0	0	3	""
 peptidoform	protein_group	""	1	1	0	0	3	WOMBAT-P
 peptidoform_ion	raw	required	15	15	0	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
-peptidoform_ion	peptidoform_ion	required	15	0	15	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
 peptidoform_ion	charge	required	15	15	0	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
-peptidoform_ion	is_unique	recommended	15	1	0	14	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
-peptidoform_ion	protein_ids	recommended	15	7	0	8	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
-peptidoform_ion	peptidoform	recommended	15	0	15	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
+peptidoform_ion	peptidoform_ion	required	15	0	15	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
 peptidoform_ion	sequence	recommended	15	0	15	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
+peptidoform_ion	protein_ids	recommended	15	7	0	8	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
+peptidoform_ion	is_unique	recommended	15	1	0	14	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
+peptidoform_ion	peptidoform	recommended	15	0	15	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MSAngel, MaxQuant, MetaMorpheus, PEAKS, ProlineStudio, Sage, Spectronaut, WOMBAT-P, i2MassChroQ, pb_custom, quantms
 peptidoform_ion	q_value	recommended	1	1	0	0	15	DIA-NN
 peptidoform_ion	protein_group	""	10	10	0	0	15	AlphaDIA, AlphaPept, DIA-NN, MSAngel, MaxQuant, MetaMorpheus, ProlineStudio, Spectronaut, WOMBAT-P, quantms
-peptidoform_ion	is_decoy	""	9	9	0	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MaxQuant, MetaMorpheus, Sage, Spectronaut, quantms
+peptidoform_ion	is_decoy	""	9	0	9	0	15	AlphaDIA, AlphaPept, DIA-NN, FragPipe, MaxQuant, MetaMorpheus, Sage, Spectronaut, quantms
 protein	protein_ids	required	5	5	0	0	5	AlphaDIA, DIA-NN, MSAngel, MaxQuant, Spectronaut
 protein	protein_group	required	5	5	0	0	5	AlphaDIA, DIA-NN, MSAngel, MaxQuant, Spectronaut
 protein	raw	required	5	5	0	0	5	AlphaDIA, DIA-NN, MSAngel, MaxQuant, Spectronaut
 protein	gene_name	recommended	4	4	0	0	5	DIA-NN, MSAngel, MaxQuant, Spectronaut
 protein	q_value	recommended	3	3	0	0	5	DIA-NN, MaxQuant, Spectronaut
-protein	organism	recommended	1	1	0	0	5	Spectronaut
 protein	n_peptides_used	recommended	1	1	0	0	5	MaxQuant
+protein	organism	recommended	1	1	0	0	5	Spectronaut
 protein	is_contaminant	recommended	1	1	0	0	5	MaxQuant
 protein	protein_description	optional	2	2	0	0	5	MSAngel, MaxQuant

@@ -41,8 +41,9 @@ _LINKS = {
         ("protein", "protein_group"),
     ),
 }
-# Fields a vendor and apb-fasta can both answer: the vendor's own first, then apb-fasta's.
-_ORIGINS = {"protein_ids": ("vendor", "apb_fasta"), "is_unique": ("vendor", "apb_fasta")}
+# Keys a vendor and apb-fasta can both answer: the vendor's own field first, then apb-fasta's.
+_SHARED = frozenset({"protein_ids", "is_unique"})
+_APB_FASTA = "apb-fasta"
 _DECOY = re.compile(r"^(?:rev(?:erse)?_|decoy_|xxx_)+", re.IGNORECASE)
 _CONTAMINANT = re.compile(r"^(?:con__|cont_)+", re.IGNORECASE)
 
@@ -113,17 +114,30 @@ def feature_table(
 def _catalog_columns(
     catalog: DataCatalog, name: QuantificationLevel, keys: tuple[str, ...]
 ) -> dict[str, list[object]]:
-    """The values of each key the level answers; a key of ``_ORIGINS`` from its first origin."""
+    """The values of each key the level answers. A key of ``_SHARED`` reads the vendor's own
+    field, by its name, where the level holds one; else the key, which then names apb-fasta's
+    field alone."""
     fields = catalog.levels[name].var
+    vendor = _vendor_fields(catalog, name)
     columns: dict[str, list[object]] = {}
     for key in keys:
-        for origin in _ORIGINS.get(key, (None,)):
-            qualifiers = {} if origin is None else {"origin": origin}
-            values = fields.get(f"aps:{key}", **qualifiers)
-            if values is not None:
-                columns[key] = values.to_list()
-                break
+        values = fields.get(f"v:{vendor[key]}" if key in vendor else f"aps:{key}")
+        if values is not None:
+            columns[key] = values.to_list()
     return columns
+
+
+def _vendor_fields(catalog: DataCatalog, name: QuantificationLevel) -> dict[str, str]:
+    """The name of the vendor's own field for each ``_SHARED`` key the level holds: a present
+    field of the catalog whose source is not apb-fasta."""
+    return {
+        row["key"]: row["name"]
+        for row in catalog.fields().iter_rows(named=True)
+        if row["level"] == name
+        and row["present"]
+        and row["key"] in _SHARED
+        and row["source"] != _APB_FASTA
+    }
 
 
 def _annotate_accessions(var: pd.DataFrame, name: str) -> None:

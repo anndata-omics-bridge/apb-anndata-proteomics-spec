@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import polars as pl
 from apb2.api import JsonValue
 from apb_catalog.api import DataCatalog, catalog_table, rule_coverage
@@ -19,7 +17,7 @@ from conftest import (
     retained_var,
     rule_of,
     run,
-    vendor_entries,
+    writer,
 )
 
 MAXQUANT = ("maxquant_wide/rules.json", ["Intensity", "PEP", "Score"])
@@ -59,7 +57,7 @@ def test_an_ion_level_answers_the_proposed_ion_modality() -> None:
         "peptidoform_ion",
         "protein_group",
     }, "anndata_spec_alpha's own keys"
-    assert level.var.name("peptidoform", origin="apb2") == "ProForma_peptidoform"
+    assert level.var.name("peptidoform") == "ProForma_peptidoform"
     assert level.layers.name("raw") == "Ms1_Normalised"
     ion = level.var.get("peptidoform_ion")
     assert ion is not None
@@ -140,38 +138,11 @@ def test_an_entry_id_names_the_field_apb_catalog_reads() -> None:
         assert row["name"] == (key if attribute == "layers" else column)
 
 
-def _origin(entry: dict[str, Any]) -> str:
-    if entry["source"] == "apb-fasta":
-        return "apb_fasta"
-    return "apb2" if entry["reference"].startswith("ProForma_") else "vendor"
-
-
-def test_each_entry_declares_the_origin_of_its_source() -> None:
-    """A software's entries hold the vendor's fields or the ProForma columns APB2 computes for
-    it; apb-fasta's entries the columns it writes after conversion."""
-    wrong = [
-        entry["entry_id"]
-        for entry in catalogue_entries()
-        if entry["qualifiers"]["origin"] != _origin(entry)
-    ]
-    assert wrong == []
-
-
-def test_vendor_entries_hold_no_apb2_columns() -> None:
-    """APB2's canonical ProForma columns are not the vendor's; entries of origin apb2 hold them."""
-    canonical = [
-        entry["entry_id"]
-        for entry in vendor_entries()
-        if entry["reference"].startswith("ProForma_")
-    ]
-    assert canonical == []
-
-
 def test_vendor_flags_answer_only_where_the_rule_reads_the_vendor() -> None:
     """A decoy or contaminant flag with no vendor input is false by declaration, not reported."""
     constant = [
         f"{entry['entry_id']} under {pattern}"
-        for entry in vendor_entries()
+        for entry in catalogue_entries()
         if entry["reference"] in ("apb_Decoy", "apb_Contaminant")
         for pattern in entry["software_version_pattern"]
         if not declared_var_column(
@@ -182,14 +153,13 @@ def test_vendor_flags_answer_only_where_the_rule_reads_the_vendor() -> None:
 
 
 def test_apb2_entries_name_columns_the_rules_write() -> None:
-    """Every entry of origin apb2 names a canonical column its software's rule writes."""
+    """Every entry of an APB2 column names a column its software's rule writes."""
     unwritten = [
         f"{entry['entry_id']} under {pattern}"
         for entry in catalogue_entries()
-        if entry["qualifiers"]["origin"] == "apb2"
+        if writer(entry) == "apb2"
         for pattern in entry["software_version_pattern"]
-        if not entry["reference"].startswith("ProForma_")
-        or entry["reference"]
+        if entry["reference"]
         not in retained_var(rule_of(entry["source"], pattern, entry["level"]), entry["level"])
     ]
     assert unwritten == []
@@ -202,7 +172,7 @@ def test_a_protein_group_is_the_group_the_engine_assigned() -> None:
         f"{rule} {level}: {entry['reference']}"
         for rule, level in packaged_rule_levels()
         for entry in entries_for(rule, level)
-        if entry["qualifiers"]["kind"] == "protein_group"
+        if entry["key"] == "protein_group"
         and "protein_assignment"
         not in (declared_var_column(rule, level, entry["reference"]).get("roles") or [])
     ]
@@ -216,7 +186,7 @@ def test_an_ion_protein_group_joins_the_protein_level() -> None:
         f"{rule}: {entry['reference']}"
         for rule in sorted(with_proteins)
         for entry in entries_for(rule, "peptidoform_ion")
-        if entry["qualifiers"]["kind"] == "protein_group"
+        if entry["key"] == "protein_group"
         and "protein_assignment"
         not in (declared_var_column(rule, "peptidoform_ion", entry["reference"]).get("roles") or [])
     ]
@@ -257,10 +227,10 @@ def test_maxquant_peptidoform_is_its_unlocalized_proforma() -> None:
 
 
 def test_the_check_names_every_field_of_one_software() -> None:
-    """The vendor's own columns and their origins are named."""
+    """The vendor's own columns are named, supplied by the quant software."""
     checked = run("apb-catalog", "check", "anndata_spec_alpha", "spectronaut", "--format", "md")
     fields = checked.stdout
-    assert "| `protein_group` | origin=vendor | required | `PG_ProteinGroups` |" in fields
-    assert "| `protein_ids` | origin=vendor | required | `PG_ProteinGroups` |" in fields
-    assert "| `q_value` | origin=vendor | recommended | `PG_Qvalue` |" in fields
+    assert "| `protein_group` | required | `PG_ProteinGroups` | quant software |" in fields
+    assert "| `protein_ids` | required | `PG_ProteinGroups` | quant software |" in fields
+    assert "| `q_value` | recommended | `PG_Qvalue` | quant software |" in fields
     assert "DIA-NN" not in fields
