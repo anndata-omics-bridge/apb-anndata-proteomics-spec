@@ -17,7 +17,7 @@ authors = [
 dependencies = [
     "anndata>=0.12",
     "apb2",
-    "apb-catalog",
+    "apb-catalog>=0.1.8,<0.2",
     "mudata>=0.4.1,<0.5",
     "numpy",
     "pandas>=2.2,<4",
