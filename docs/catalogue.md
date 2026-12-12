@@ -38,7 +38,7 @@
 
 | Key | Slot | protein | peptide | peptidoform | peptidoform_ion |
 | --- | --- | :-: | :-: | :-: | :-: |
-| `protein_group` | var | required | · | · | · |
+| `protein_group` | var | required | optional | optional | optional |
 | `gene_name` | var | recommended | · | · | · |
 | `organism` | var | recommended | · | · | · |
 | `protein_description` | var | optional | · | · | · |
@@ -52,6 +52,7 @@
 | `raw` | layers | required | required | required | required |
 | `peptidoform_ion` | var | · | · | · | required |
 | `charge` | var | · | · | · | required |
+| `is_decoy` | var | · | · | · | optional |
 | `protein_ids` | var | required | recommended | recommended | recommended |
 | `protein_ids` | varm | · | recommended | recommended | recommended |
 | `q_value` | var | recommended | recommended | recommended | recommended |

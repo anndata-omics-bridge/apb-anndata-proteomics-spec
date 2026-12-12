@@ -1,8 +1,8 @@
 set,key,location,requirement
 anndata_spec_alpha,protein_group,protein/var,required
-anndata_spec_alpha,protein_group,peptide/var,
-anndata_spec_alpha,protein_group,peptidoform/var,
-anndata_spec_alpha,protein_group,peptidoform_ion/var,
+anndata_spec_alpha,protein_group,peptide/var,optional
+anndata_spec_alpha,protein_group,peptidoform/var,optional
+anndata_spec_alpha,protein_group,peptidoform_ion/var,optional
 anndata_spec_alpha,gene_name,protein/var,recommended
 anndata_spec_alpha,organism,protein/var,recommended
 anndata_spec_alpha,protein_description,protein/var,optional
@@ -24,7 +24,7 @@ anndata_spec_alpha,raw,peptidoform/layers,required
 anndata_spec_alpha,raw,peptidoform_ion/layers,required
 anndata_spec_alpha,peptidoform_ion,peptidoform_ion/var,required
 anndata_spec_alpha,charge,peptidoform_ion/var,required
-anndata_spec_alpha,is_decoy,peptidoform_ion/var,
+anndata_spec_alpha,is_decoy,peptidoform_ion/var,optional
 anndata_spec_alpha,protein_ids,protein/var,required
 anndata_spec_alpha,q_value,protein/var,recommended
 anndata_spec_alpha,protein_ids,peptide/var,recommended

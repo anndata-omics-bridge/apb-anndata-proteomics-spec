@@ -215,7 +215,7 @@ def test_maxquant_peptidoform_is_its_unlocalized_proforma() -> None:
     checked = run("apb-catalog", "check", "anndata_spec_alpha", "--format", "md")
     assert checked.returncode == 0, checked.stderr
     assert (
-        "| WARN | MaxQuant | 1.5, 1.6, 2.x | peptidoform |  | `q_value` | `n_psms` |"
+        "| WARN | MaxQuant | 1.5, 1.6, 2.x | peptidoform |  | `q_value` | `protein_group`, `n_psms` |"
         in checked.stdout
     )
     assert "| WARN | DIA-NN | 2.x | peptidoform_ion |  | `is_unique` |  |" in checked.stdout
