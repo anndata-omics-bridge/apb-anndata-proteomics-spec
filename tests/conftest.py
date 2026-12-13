@@ -183,7 +183,6 @@ def catalogue_entries() -> list[dict[str, Any]]:
                 "entry_id": entry_id,
                 "key": row["key"],
                 "basis": row["basis"],
-                "evidence_url": row["evidence_url"],
                 "source": source,
                 "version": version,
                 "level": level,
